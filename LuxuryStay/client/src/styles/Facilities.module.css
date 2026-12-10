@@ -1,0 +1,57 @@
+.ls-bento-sec {
+  max-width: 1160px;
+  margin: 90px auto;
+  padding: 0 24px;
+}
+
+.ls-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 245px;
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.ls-bento-box {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(8, 19, 32, 0.1);
+}
+
+.ls-col-7 { grid-column: span 7; }
+.ls-col-5 { grid-column: span 5; }
+.ls-col-4 { grid-column: span 4; }
+
+.ls-bento-box img,
+.ls-bento-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.ls-bento-box:hover img,
+.ls-bento-box:hover video {
+  transform: scale(1.08);
+}
+
+.ls-bento-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 19, 32, 0.1) 0%, rgba(8, 19, 32, 0.92) 100%);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #ffffff;
+}
+
+@media (max-width: 992px) {
+  .ls-col-7,
+  .ls-col-5,
+  .ls-col-4 {
+    grid-column: span 12;
+  }
+}

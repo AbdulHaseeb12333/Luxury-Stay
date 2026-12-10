@@ -1,0 +1,256 @@
+.ls-rooms-section {
+  max-width: 1160px;
+  margin: 48px auto 90px;
+  padding: 0 24px;
+}
+
+.ls-view-all-pill {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  color: #0b1623;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ls-view-all-pill:hover {
+  border-color: #0d6966;
+  color: #0d6966;
+  background: #f0fdfa;
+  transform: translateX(3px);
+}
+
+.ls-filter-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.ls-rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.ls-room-card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 32px rgba(15, 29, 43, 0.06);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.ls-room-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px rgba(15, 29, 43, 0.14);
+  border-color: rgba(212, 171, 98, 0.55);
+}
+
+.ls-card-slider-box {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  background: #081320;
+}
+
+.ls-card-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, opacity 0.35s ease;
+}
+
+.ls-room-card:hover .ls-card-slide-img {
+  transform: scale(1.05);
+}
+
+.ls-card-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(8, 19, 32, 0.68);
+  border: 1px solid rgba(230, 199, 134, 0.45);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(6px);
+}
+
+.ls-card-slider-box:hover .ls-card-arrow {
+  opacity: 1;
+}
+
+.ls-card-arrow:hover {
+  background: #d4ab62;
+  color: #081320;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.ls-card-arrow.prev { left: 10px; }
+.ls-card-arrow.next { right: 10px; }
+
+.ls-card-thin-lines {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 5;
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: rgba(8, 19, 32, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.ls-card-mini-line {
+  width: 18px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.32);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ls-card-mini-line.active {
+  width: 26px;
+  background: #e6c786;
+  box-shadow: 0 0 6px rgba(230, 199, 134, 0.9);
+}
+
+.ls-card-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(8, 19, 32, 0.85);
+  backdrop-filter: blur(8px);
+  color: #e6c786;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 4;
+}
+
+.ls-card-price {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: linear-gradient(135deg, #169894 0%, #0d6966 100%);
+  color: #ffffff;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  z-index: 4;
+}
+
+.ls-card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ls-card-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.ls-card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0b1623;
+  margin: 0 0 8px;
+}
+
+.ls-card-desc {
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.55;
+  margin: 0 0 16px;
+}
+
+.ls-card-specs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+  margin-top: auto;
+  margin-bottom: 16px;
+  font-size: 0.74rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.ls-card-specs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ls-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ls-btn-preview {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: #0b1623;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ls-btn-preview:hover {
+  border-color: #d4ab62;
+  background: #081320;
+  color: #e6c786;
+}
+
+@media (max-width: 992px) {
+  .ls-rooms-grid { grid-template-columns: 1fr; }
+  .ls-view-all-pill {
+    position: static;
+    margin-top: 12px;
+  }
+}

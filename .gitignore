@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables (NEVER upload .env)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Production builds
+dist/
+**/dist/
+build/
+**/build/
+
+# Uploaded runtime files
+**/uploads/*
+!**/uploads/.gitkeep
+
+# Large Video Files (Ignore on GitHub)
+Project Video.zip
+*.mp4
+*.mkv
+*.avi
+*.mov
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

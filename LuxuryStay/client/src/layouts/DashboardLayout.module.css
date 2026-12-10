@@ -1,0 +1,742 @@
+@keyframes sidebarEntrance {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dropdownEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.shell {
+  --ink: #0B161E;
+  --paper: #F4F6F8;
+  --surface: #FFFFFF;
+  --line: #E2E8F0;
+  --text: #0F172A;
+  --muted: #64748B;
+  --gold: #DCA442;
+  --gold-deep: #B48228;
+  --teal: #0C907E;
+
+  min-height: 100vh;
+  display: flex;
+  background-color: var(--paper);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ==================== SIDEBAR ==================== */
+.sidebar {
+  width: 260px;
+  background: radial-gradient(circle at 0% 0%, rgba(12, 144, 126, 0.14), transparent 45%),
+              linear-gradient(180deg, #0B161E 0%, #0E1D27 100%);
+  border-right: 1px solid rgba(220, 164, 66, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 14px 16px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  overflow-y: auto;
+  animation: sidebarEntrance 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brandBlock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 10px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brandCrest {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(220, 164, 66, 0.14);
+  border: 1px solid rgba(220, 164, 66, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.brandBlock:hover .brandCrest {
+  transform: scale(1.07) rotate(-4deg);
+  box-shadow: 0 0 16px rgba(220, 164, 66, 0.3);
+}
+
+.brandTextGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandTitle {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.brandTitle span {
+  color: var(--gold);
+}
+
+.brandSub {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-top: 4px;
+}
+
+/* Navigation */
+.navSection {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navSectionLabel {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #64748B;
+  padding: 0 14px 6px;
+}
+
+.navLink,
+.navLinkActive {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navLinkLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navLink {
+  color: #94A3B8;
+}
+
+.navLink:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  transform: translateX(4px);
+}
+
+.navLinkActive {
+  background: linear-gradient(90deg, rgba(12, 144, 126, 0.24) 0%, rgba(12, 144, 126, 0.08) 100%);
+  border: 1px solid rgba(12, 144, 126, 0.42);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.navLinkActive::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(220, 164, 66, 0.75);
+}
+
+.navLinkActive svg {
+  color: var(--gold);
+}
+
+.soonBadge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #64748B;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+/* ==================== SLEEK EXECUTIVE FOOTER DOCK ==================== */
+.sidebarFooter {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 12px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.frontSiteLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #94A3B8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.frontSiteLink:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--gold);
+}
+
+.arrowIcon {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.frontSiteLink:hover .arrowIcon {
+  transform: translate(2px, -2px);
+}
+
+.accountDock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.accountDock:hover {
+  border-color: rgba(220, 164, 66, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.dockUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dockAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(220, 164, 66, 0.14);
+  border: 1px solid rgba(220, 164, 66, 0.45);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.76rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dockMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dockName {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: #F8FAFC;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dockRole {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--teal);
+  margin-top: 1px;
+}
+
+.dockLogoutBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dockLogoutBtn:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #FCA5A5;
+  transform: translateX(2px);
+}
+
+.dockLogoutBtn:active {
+  transform: scale(0.92);
+}
+
+/* ==================== MAIN AREA ==================== */
+.mainWrap {
+  flex: 1;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: 64px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.topbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.menuToggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 7px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.breadcrumbCurrent {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.datePill {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.userChip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.avatarCircle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: var(--gold);
+  transition: transform 0.25s ease;
+}
+
+.userChip:hover .avatarCircle {
+  transform: scale(1.06);
+}
+
+.userMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.userRoleTag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.contentBody {
+  padding: 28px 32px;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.mobileBackdrop {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    transform: translateX(-100%);
+    animation: none;
+  }
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+  .mainWrap {
+    margin-left: 0;
+  }
+  .menuToggle {
+    display: flex;
+  }
+  .datePill {
+    display: none;
+  }
+  .topbar {
+    padding: 0 16px;
+  }
+  .userChip {
+    padding-left: 0;
+    border-left: none;
+  }
+  .mobileBackdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 22, 30, 0.55);
+    z-index: 35;
+  }
+  .contentBody {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .userMeta {
+    display: none;
+  }
+  .breadcrumb > span:first-child,
+  .breadcrumb > svg {
+    display: none;
+  }
+}
+
+/* ==================== SIDEBAR BADGE & TOPBAR ALERTS (ORIGINAL ADMIN STYLE + DISMISS) ==================== */
+.navBadge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #0c907e;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notifWrap {
+  position: relative;
+}
+
+.notifBellBtn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0b161e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.notifBellBtn:hover {
+  border-color: #dca442;
+  background: #fdf8ee;
+}
+
+.notifBadge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notifDropdown {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  max-height: 380px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #dca442;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(11, 22, 30, 0.2);
+  z-index: 80;
+  animation: dropdownEnter 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.notifHeader {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #ffffff;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notifHeaderTitle {
+  font-size: 0.86rem;
+  color: #0b161e;
+}
+
+.notifMarkBtn {
+  background: none;
+  border: none;
+  color: #0c907e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.notifEmpty {
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* ==================== SMOOTH SLIDE-OUT & TOUCH SWIPE ==================== */
+.swipeOuter {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #f1f5f9;
+  max-height: 200px;
+  transition: max-height 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0.08s,
+              opacity 0.2s ease 0.06s,
+              border-bottom-width 0.2s ease;
+}
+
+.swipeOuter:last-child {
+  border-bottom: none;
+}
+
+.swipeCollapsing {
+  max-height: 0 !important;
+  opacity: 0;
+  border-bottom-width: 0 !important;
+  pointer-events: none;
+}
+
+.swipeBackdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 18px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+.swipeBackdropLeft {
+  justify-content: flex-start;
+}
+
+.swipeBackdropRight {
+  justify-content: flex-end;
+}
+
+.notifItem {
+  position: relative;
+  z-index: 2;
+  padding: 12px 16px;
+  cursor: pointer;
+  touch-action: pan-y;
+  will-change: transform, opacity;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease,
+              background-color 0.15s ease;
+}
+
+.notifItemRead {
+  background: #ffffff;
+}
+
+.notifItemUnread {
+  background: #fdf8ee;
+}
+
+.notifItemRead:hover {
+  background: #f8fafc;
+}
+
+.notifItemUnread:hover {
+  background: #fbf2dd;
+}
+
+.slideOutRight {
+  transform: translateX(112%) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.slideOutLeft {
+  transform: translateX(-112%) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.notifItemTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.notifItemTitle {
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 3px;
+  line-height: 1.35;
+}
+
+.notifTypeDanger {
+  color: #b91c1c;
+}
+
+.notifTypeWarn {
+  color: #b45309;
+}
+
+.dismissBtn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+  margin-top: -2px;
+  margin-right: -4px;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.18s ease;
+}
+
+.dismissBtn:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+  transform: scale(1.08) rotate(90deg);
+}
+
+.dismissBtn:active {
+  transform: scale(0.92);
+}
+
+.notifItemMsg {
+  font-size: 0.78rem;
+  color: #334155;
+  line-height: 1.4;
+}

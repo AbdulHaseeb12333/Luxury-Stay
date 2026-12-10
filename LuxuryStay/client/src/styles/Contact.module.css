@@ -1,0 +1,578 @@
+.ls-contact-sec {
+  max-width: 1180px;
+  margin: 0 auto 95px;
+  padding: 0 24px;
+}
+
+.ls-concierge-card {
+  background: #08121e;
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 50px;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 50px;
+  align-items: center;
+  border: 1px solid rgba(230, 199, 134, 0.25);
+  box-shadow: 0 28px 65px rgba(8, 18, 30, 0.24);
+}
+
+/* ==================== LEFT PANEL ==================== */
+.ls-concierge-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.ls-concierge-heading {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.95rem, 2.8vw, 2.45rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+
+.ls-concierge-heading span {
+  color: #e6c786;
+}
+
+.ls-concierge-lead {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin: 0 0 30px;
+}
+
+.ls-clean-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.ls-clean-contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ls-cc-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(230, 199, 134, 0.08);
+  border: 1px solid rgba(230, 199, 134, 0.25);
+  color: #e6c786;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ls-cc-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 3px;
+}
+
+.ls-cc-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #f8fafc;
+}
+
+.ls-hotel-hours-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ls-hotel-hours-strip span {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.ls-hotel-hours-strip strong {
+  font-family: 'Cinzel', serif;
+  font-size: 0.92rem;
+  color: #e6c786;
+}
+
+.ls-hours-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== RIGHT PANEL: CLASSIC GOLD INQUIRY FORM ==================== */
+.ls-concierge-form-box {
+  position: relative;
+  background: #0c1a2b;
+  border: 1px solid rgba(230, 199, 134, 0.16);
+  border-radius: 18px;
+  padding: 32px;
+}
+
+.ls-form-clean-header {
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ls-form-eyebrow {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #e6c786;
+  margin-bottom: 5px;
+}
+
+.ls-form-clean-header h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.34rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+  letter-spacing: 0.3px;
+}
+
+.ls-form-clean-header p {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.ls-field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ls-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ls-input-group label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.ls-input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ls-field-leading-ico {
+  position: absolute;
+  left: 13px;
+  color: #94a3b8;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.ls-input-icon-wrap:focus-within .ls-field-leading-ico {
+  color: #e6c786;
+}
+
+.ls-lux-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #07111d;
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ls-lux-input.ls-has-ico {
+  padding-left: 38px;
+}
+
+.ls-lux-input::placeholder {
+  color: #64748b;
+}
+
+.ls-lux-input:hover:not(:focus) {
+  border-color: rgba(230, 199, 134, 0.32);
+}
+
+.ls-lux-input:focus {
+  border-color: #e6c786;
+  box-shadow: 0 0 0 2px rgba(230, 199, 134, 0.14);
+}
+
+.ls-lux-textarea {
+  resize: none;
+  min-height: 98px;
+  line-height: 1.55;
+}
+
+/* ==================== COMPACT GOLD SUITE DROPDOWN ==================== */
+.ls-vip-suite-trigger {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #07111d;
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ls-vip-suite-trigger:hover {
+  border-color: rgba(230, 199, 134, 0.45);
+}
+
+.ls-vip-suite-trigger.open {
+  border-color: #e6c786;
+  box-shadow: 0 0 0 2px rgba(230, 199, 134, 0.14);
+}
+
+.ls-vst-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow: hidden;
+}
+
+.ls-vst-ico {
+  color: #e6c786;
+  flex-shrink: 0;
+}
+
+.ls-vst-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ls-vst-chev {
+  color: #e6c786;
+  flex-shrink: 0;
+  transition: transform 0.24s ease;
+}
+
+.ls-vst-chev.rotated {
+  transform: rotate(180deg);
+}
+
+.ls-vip-suite-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  max-height: 168px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #08121e;
+  border: 1px solid rgba(230, 199, 134, 0.42);
+  border-radius: 10px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+  z-index: 250;
+  animation: lsSuiteDrop 0.2s ease forwards;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(230, 199, 134, 0.45) #07111d;
+}
+
+.ls-vip-suite-menu::-webkit-scrollbar {
+  width: 4px;
+}
+.ls-vip-suite-menu::-webkit-scrollbar-thumb {
+  background: rgba(230, 199, 134, 0.45);
+  border-radius: 99px;
+}
+
+@keyframes lsSuiteDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ls-vip-suite-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: transparent;
+  border: 1px solid transparent;
+  text-align: left;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ls-vip-suite-option:hover {
+  background: rgba(230, 199, 134, 0.1);
+}
+
+.ls-vip-suite-option.selected {
+  background: rgba(230, 199, 134, 0.16);
+  border-color: rgba(230, 199, 134, 0.5);
+}
+
+.ls-vso-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.ls-vso-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.ls-vip-suite-option.selected .ls-vso-title {
+  color: #e6c786;
+}
+
+.ls-vso-meta {
+  font-size: 0.66rem;
+  color: #94a3b8;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ls-vso-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e6c786;
+  color: #08121e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==================== SUBMIT BUTTON (ORIGINAL 10PX RADIUS, CLEAN LIFT) ==================== */
+.ls-vip-submit-btn {
+  width: 100%;
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #169894 0%, #0d6966 100%);
+  color: #ffffff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(13, 105, 102, 0.35);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.ls-vip-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(22, 152, 148, 0.45);
+}
+
+.ls-vip-submit-btn:active {
+  transform: translateY(0);
+}
+
+.ls-submit-arrow {
+  transition: transform 0.24s ease;
+}
+
+.ls-vip-submit-btn:hover .ls-submit-arrow {
+  transform: translateX(3px);
+}
+
+/* ==================== INLINE CONFIRMATION STATE ==================== */
+.ls-inquiry-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 14px;
+  animation: lsSuiteDrop 0.28s ease forwards;
+}
+
+.ls-inquiry-success-ring {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: rgba(230, 199, 134, 0.12);
+  border: 1px solid rgba(230, 199, 134, 0.45);
+  color: #e6c786;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.ls-inquiry-success h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.ls-inquiry-success p {
+  font-size: 0.87rem;
+  color: #94a3b8;
+  line-height: 1.65;
+  max-width: 390px;
+  margin: 0 0 18px;
+}
+
+.ls-inquiry-success p strong {
+  color: #ffffff;
+}
+
+.ls-inquiry-success p span {
+  color: #e6c786;
+  font-weight: 600;
+}
+
+.ls-inquiry-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(230, 199, 134, 0.25);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 24px;
+}
+
+.ls-isp-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e6c786;
+}
+
+/* ==================== FOOTER ==================== */
+.ls-footer {
+  background: #050c14;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 72px 5.5% 30px;
+  border-top: 1px solid rgba(230, 199, 134, 0.22);
+}
+
+.ls-footer-grid {
+  max-width: 1160px;
+  margin: 0 auto 46px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+  gap: 40px;
+}
+
+.ls-footer-grid h4 {
+  font-family: 'Cinzel', serif;
+  color: #ffffff;
+  font-size: 1.15rem;
+  margin: 0 0 16px;
+}
+
+.ls-footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ls-footer-list button {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.ls-footer-list button:hover {
+  color: #e6c786;
+}
+
+.ls-footer-bottom {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 992px) {
+  .ls-concierge-card,
+  .ls-footer-grid {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+    gap: 34px;
+  }
+
+  .ls-concierge-form-box {
+    padding: 26px 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ls-field-grid {
+    grid-template-columns: 1fr;
+  }
+}

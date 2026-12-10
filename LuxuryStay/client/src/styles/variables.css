@@ -1,0 +1,32 @@
+:root {
+  --bg-dark: #0D1525;
+  --primary-teal: #0C907E;
+  --primary-teal-hover: #087062;
+  --accent-amber: #DCA442;
+
+  --bg-main: #F7FAFC;
+  --bg-card: #FFFFFF;
+  --border-light: #E2E8F0;
+
+  --text-dark: #0F172A;
+  --text-muted: #475569;
+  --text-light: #F8FAFC;
+
+  --status-available: #10B981;
+  --status-occupied: #EF4444;
+  --status-cleaning: #F59E0B;
+  --status-maintenance: #6366F1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

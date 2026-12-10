@@ -1,0 +1,859 @@
+.settingsWrap {
+  padding: 24px 28px 44px;
+  max-width: 1240px;
+  margin: 0 auto;
+  color: #0b161e;
+}
+
+/* ==================== CLEAN EDITORIAL HEADER ==================== */
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #b48228;
+  margin-bottom: 6px;
+}
+
+.eyebrowLine {
+  width: 24px;
+  height: 2px;
+  background: #dca442;
+  border-radius: 2px;
+}
+
+.pageTitle {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #0b161e;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.pageTitle span {
+  color: #0c907e;
+}
+
+.pageSub {
+  color: #64748b;
+  font-size: 0.87rem;
+  margin: 6px 0 0;
+  max-width: 680px;
+  line-height: 1.45;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: none;
+  background: #0c907e;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(12, 144, 126, 0.24);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  background: #0a7a6b;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(12, 144, 126, 0.3);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==================== TOAST BANNER ==================== */
+.toastBanner {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.toastBannerError {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+/* ==================== CLEAN WHITE CARDS ==================== */
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+  transition: border-color 0.18s ease;
+}
+
+.card:hover {
+  border-color: #cbd5e1;
+}
+
+.fullSpan {
+  grid-column: 1 / -1;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.cardHeader h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0b161e;
+  letter-spacing: -0.1px;
+}
+
+.cardIconGold {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #fdf8ee;
+  border: 1px solid rgba(220, 164, 66, 0.35);
+  color: #b48228;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cardIconTeal {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  color: #0c907e;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.grid5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mt14 {
+  margin-top: 15px;
+}
+
+/* ==================== FORM FIELDS & INPUTS ==================== */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.label svg {
+  color: #b48228;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.87rem;
+  font-weight: 600;
+  color: #0b161e;
+  box-sizing: border-box;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.input,
+.select {
+  height: 40px;
+}
+
+.textarea {
+  min-height: 82px;
+  padding: 10px 13px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.48;
+}
+
+.input:hover:not(:disabled),
+.select:hover:not(:disabled),
+.textarea:hover:not(:disabled) {
+  border-color: #94a3b8;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #0c907e;
+  box-shadow: 0 0 0 3px rgba(12, 144, 126, 0.14);
+}
+
+.disabledMenuInput {
+  opacity: 0.78;
+  cursor: not-allowed;
+  color: #0c907e;
+}
+
+.hint {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.73rem;
+  color: #64748b;
+}
+
+.hint strong {
+  color: #0c907e;
+  font-weight: 800;
+}
+
+.syncStrip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f766e;
+  cursor: pointer;
+}
+
+.syncStrip input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #0c907e;
+  cursor: pointer;
+}
+
+/* ==================== ONLINE PAYMENT & BANK ACCOUNTS MANAGER ==================== */
+.addBankBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #fdfaf3;
+  border: 1px solid rgba(220, 164, 66, 0.38);
+  margin-bottom: 16px;
+}
+
+.addBankGridTop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.addBankGridBottom {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  gap: 9px;
+  align-items: center;
+}
+
+.bankAccountsList {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.bankAccountCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3.5px solid #0c907e;
+  border-radius: 12px;
+  padding: 15px 17px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.bankAccountCard:hover {
+  border-color: #cbd5e1;
+  border-left-color: #0c907e;
+  box-shadow: 0 4px 14px rgba(11, 22, 30, 0.04);
+}
+
+.bankAccountCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 13px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.bankAccountBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  color: #0f766e;
+  font-size: 0.71rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.bankAccountGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 15px;
+}
+
+.bankInstSpan {
+  grid-column: 1 / -1;
+}
+
+/* ==================== CONCIERGE FLEET PER-KM MANAGER ==================== */
+.addFleetBox {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.9fr auto;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #fdfaf3;
+  border: 1px solid rgba(220, 164, 66, 0.38);
+  margin-bottom: 14px;
+}
+
+.fleetColCapacity {
+  width: 210px;
+}
+
+.fleetColRate {
+  width: 195px;
+}
+
+.fleetColGst {
+  width: 185px;
+}
+
+.fleetColAction {
+  width: 72px;
+  text-align: right;
+}
+
+.fleetNameInput {
+  height: 35px;
+  font-weight: 700;
+}
+
+.fleetCapInput {
+  height: 35px;
+}
+
+.perKmInputWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 155px;
+}
+
+.fleetRateInput {
+  width: 100%;
+  padding-right: 44px;
+}
+
+.perKmSuffix {
+  position: absolute;
+  right: 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.fleetGstValue {
+  display: block;
+  color: #0c907e;
+  font-size: 0.85rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.fleetGstSub {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fleetActionCell {
+  text-align: right;
+}
+
+.iconDeleteBtnDisabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==================== RESTAURANT MENU TARIFF MANAGER ==================== */
+.menuCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.menuCardTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.menuCardTitleRow h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #0b161e;
+}
+
+.menuCardSub {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.menuTotalPill {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0c907e;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  padding: 5px 13px;
+  border-radius: 999px;
+}
+
+.menuToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mealPillTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mealPillTab,
+.mealPillTabActive {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.mealPillTab {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.mealPillTab:hover {
+  border-color: #cbd5e1;
+  color: #0b161e;
+  background: #f1f5f9;
+}
+
+.mealPillTabActive {
+  border: 1px solid #0b161e;
+  background: #0b161e;
+  color: #ffffff;
+}
+
+.menuSearchBox {
+  position: relative;
+  width: 250px;
+}
+
+.menuSearchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.menuSearchInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 14px 0 34px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0b161e;
+  box-sizing: border-box;
+}
+
+.menuSearchInput:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #0c907e;
+  box-shadow: 0 0 0 3px rgba(12, 144, 126, 0.12);
+}
+
+.addDishBox {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 1.75fr 0.8fr auto;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #fdfaf3;
+  border: 1px solid rgba(220, 164, 66, 0.38);
+  margin-bottom: 14px;
+}
+
+.addDishBtn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: #0c907e;
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease;
+}
+
+.addDishBtn:hover {
+  background: #0a7a6b;
+}
+
+/* ==================== CLEAN LIGHT TABLE ==================== */
+.menuTableWrap {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f8fafc;
+}
+
+.menuTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+.menuTable thead tr {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.menuTable th {
+  padding: 11px 14px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+}
+
+.menuTable tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.14s ease;
+}
+
+.menuTable tbody tr:last-child {
+  border-bottom: none;
+}
+
+.menuTable tbody tr:hover {
+  background: #f8fafc;
+}
+
+.menuTable td {
+  padding: 11px 14px;
+  vertical-align: middle;
+}
+
+.menuColBadge {
+  width: 140px;
+}
+
+.menuColPrice {
+  width: 155px;
+}
+
+.menuColActions {
+  width: 92px;
+  text-align: right;
+}
+
+.menuActionCell {
+  text-align: right;
+}
+
+.emptyMenuRow {
+  text-align: center;
+  padding: 28px !important;
+  color: #94a3b8;
+}
+
+.dishTitleText {
+  font-weight: 700;
+  color: #0b161e;
+}
+
+.dishDescText {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.dishBadge {
+  display: inline-block;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fdf8ee;
+  color: #926619;
+  border: 1px solid rgba(220, 164, 66, 0.45);
+}
+
+.noBadge {
+  color: #94a3b8;
+  font-size: 0.76rem;
+}
+
+.priceEditInput {
+  width: 120px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0b161e;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+
+.priceEditInput:focus {
+  outline: none;
+  border-color: #0c907e;
+  box-shadow: 0 0 0 3px rgba(12, 144, 126, 0.12);
+}
+
+.editDishStack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.inlineEditInput,
+.inlineEditDesc {
+  width: 100%;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #0c907e;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.inlineEditInput {
+  height: 30px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.inlineEditDesc {
+  height: 28px;
+  font-size: 0.75rem;
+  border-color: #cbd5e1;
+}
+
+.rowActionBtns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iconEditBtn,
+.doneEditBtn,
+.iconDeleteBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.iconEditBtn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+}
+
+.iconEditBtn:hover {
+  border-color: #0c907e;
+  color: #0c907e;
+}
+
+.doneEditBtn {
+  border: 1px solid #0c907e;
+  background: #0c907e;
+  color: #ffffff;
+}
+
+.iconDeleteBtn {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.iconDeleteBtn:hover {
+  background: #fee2e2;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1120px) {
+  .grid5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .formGrid,
+  .grid3,
+  .grid4,
+  .addDishBox,
+  .addFleetBox,
+  .addBankGridTop,
+  .addBankGridBottom,
+  .bankAccountGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .menuSearchBox {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .settingsWrap {
+    padding: 18px 16px 32px;
+  }
+
+  .grid2,
+  .grid5 {
+    grid-template-columns: 1fr;
+  }
+}

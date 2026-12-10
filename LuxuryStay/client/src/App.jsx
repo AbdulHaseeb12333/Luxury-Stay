@@ -1,0 +1,108 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './components/common/ProtectedRoute';
+import PublicRoute from './components/common/PublicRoute';
+import LandingPage from './pages/public/LandingPage';
+import BookRooms from './pages/public/BookRooms';
+import Register from './pages/public/Register';
+import VerifyOtp from './pages/public/VerifyOtp';
+import ForgotPassword from './pages/public/ForgotPassword';
+import Login from './pages/public/Login';
+import DashboardLayout from './layouts/DashboardLayout';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import GuestProfiles from './pages/admin/GuestProfiles';
+import GuestInquiries from './pages/admin/GuestInquiries';
+import RoomInventory from './pages/admin/RoomInventory';
+import Reservations from './pages/admin/Reservations';
+import PaymentVerification from './pages/admin/PaymentVerification';
+import ConciergeServices from './pages/admin/ConciergeServices';
+import SystemSettings from './pages/admin/SystemSettings';
+import Housekeeping from './pages/admin/Housekeeping';
+import MaintenanceRequests from './pages/admin/MaintenanceRequests';
+import ReportsAnalytics from './pages/admin/ReportsAnalytics';
+import AllRoomsPage from './pages/public/AllRoomsPage';
+import GuestPortal from './pages/public/GuestPortal';
+import PublicStayReview from './pages/public/PublicStayReview';
+
+const App = () => {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Public Website & Online Guest Booking */}
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/rooms" element={<BookRooms />} />
+          <Route path="/all-rooms" element={<AllRoomsPage />} />
+          <Route path="/guest-portal" element={<GuestPortal />} />
+          <Route path="/rate-stay/:bookingId" element={<PublicStayReview />} />
+
+          {/* Auth Routes */}
+          <Route
+            path="/register"
+            element={
+              <PublicRoute>
+                <Register />
+              </PublicRoute>
+            }
+          />
+
+          <Route
+            path="/verify-otp"
+            element={
+              <PublicRoute>
+                <VerifyOtp />
+              </PublicRoute>
+            }
+          />
+
+          <Route
+            path="/forgot-password"
+            element={
+              <PublicRoute>
+                <ForgotPassword />
+              </PublicRoute>
+            }
+          />
+
+          <Route
+            path="/login"
+            element={
+              <PublicRoute>
+                <Login />
+              </PublicRoute>
+            }
+          />
+
+          {/* Protected Staff & Admin Routes */}
+          <Route
+            element={
+              <ProtectedRoute
+                allowedRoles={['admin', 'manager', 'receptionist', 'housekeeping', 'maintenance']}
+              />
+            }
+          >
+            <Route element={<DashboardLayout />}>
+              <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route path="/admin/reports" element={<ReportsAnalytics />} />
+              <Route path="/admin/guests" element={<GuestProfiles />} />
+              <Route path="/admin/inquiries" element={<GuestInquiries />} />
+              <Route path="/admin/rooms" element={<RoomInventory />} />
+              <Route path="/admin/reservations" element={<Reservations />} />
+              <Route path="/admin/payment-verification" element={<PaymentVerification />} />
+              <Route path="/admin/concierge" element={<ConciergeServices />} />
+              <Route path="/admin/housekeeping" element={<Housekeeping />} />
+              <Route path="/admin/maintenance" element={<MaintenanceRequests />} />
+              <Route path="/admin/settings" element={<SystemSettings />} />
+            </Route>
+          </Route>
+
+          {/* Fallback Route */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+};
+
+export default App;
