@@ -38,7 +38,7 @@ const conciergeRequestSchema = new mongoose.Schema(
       default: 'Guest Portal',
     },
 
-    // Wake-Up Call Fields
+   
     wakeUpDate: {
       type: Date,
       default: null,
@@ -54,7 +54,7 @@ const conciergeRequestSchema = new mongoose.Schema(
       default: 'Room Intercom',
     },
 
-    // Transportation Fields (Per-KM Tariff + Live Route Distance)
+
     tripType: {
       type: String,
       enum: ['Airport Pickup', 'Airport Drop-Off', 'City Chauffeur', ''],
@@ -116,7 +116,7 @@ const conciergeRequestSchema = new mongoose.Schema(
       default: '',
     },
 
-    // Billing & Status
+   
     charges: {
       type: Number,
       default: 0,

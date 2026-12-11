@@ -87,18 +87,18 @@ const PaymentVerification = () => {
     minAdvancePercent: DEFAULT_MIN_ADVANCE_PERCENT,
   });
 
-  // "All" first & default
+  
   const [filterTab, setFilterTab] = useState('All');
   const [search, setSearch] = useState('');
   const [toast, setToast] = useState({ text: '', isError: false });
 
-  // Review & Approve/Reject Form Modal state
+
   const [reviewModal, setReviewModal] = useState(null);
   const [approvedAmountInput, setApprovedAmountInput] = useState('');
   const [rejectReasonInput, setRejectReasonInput] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
 
-  // Same-tab zoomable screenshot lightbox
+
   const [viewer, setViewer] = useState({
     open: false,
     src: '',
@@ -131,7 +131,7 @@ const PaymentVerification = () => {
     loadVerificationQueue();
   }, [loadVerificationQueue]);
 
-  // Keyboard shortcuts & background scroll lock for modals
+ 
   useEffect(() => {
     if (!viewer.open && !reviewModal) return;
     const prevOverflow = document.body.style.overflow;

@@ -4,6 +4,7 @@ import {
   CalendarCheck,
   KeyRound,
   Clock,
+  Lock,
   Wallet,
   Plus,
   Search,
@@ -120,11 +121,18 @@ const formatCnicInput = (val = '') => {
   return `${digits.slice(0, 5)}-${digits.slice(5, 12)}-${digits.slice(12)}`;
 };
 
-const todayStr = () => new Date().toISOString().split('T')[0];
+const toLocalDateInputStr = (dateObj = new Date()) => {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const d = String(dateObj.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+
+const todayStr = () => toLocalDateInputStr(new Date());
 const tomorrowStr = () => {
   const d = new Date();
   d.setDate(d.getDate() + 1);
-  return d.toISOString().split('T')[0];
+  return toLocalDateInputStr(d);
 };
 
 const formatCountdown = (ms) => {
@@ -134,6 +142,38 @@ const formatCountdown = (ms) => {
   const mins = Math.floor((totalSec % 3600) / 60);
   const secs = totalSec % 60;
   return [hrs, mins, secs].map((v) => String(v).padStart(2, '0')).join(':');
+};
+
+
+const getCheckInUnlockDate = (checkInDate) => {
+  if (!checkInDate) return null;
+  const raw =
+    checkInDate instanceof Date ? checkInDate.toISOString() : String(checkInDate).trim();
+  const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})(?:T00:00:00(?:\.000)?Z)?$/.exec(raw);
+  if (dateOnlyMatch) {
+    const [, y, m, d] = dateOnlyMatch;
+    return new Date(Number(y), Number(m) - 1, Number(d), 0, 0, 0, 0);
+  }
+  const parsed = new Date(checkInDate);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate(), 0, 0, 0, 0);
+};
+
+const getCheckInUnlockRemainingMs = (checkInDate, nowMs = Date.now()) => {
+  const unlockAt = getCheckInUnlockDate(checkInDate);
+  if (!unlockAt) return 0;
+  return Math.max(0, unlockAt.getTime() - nowMs);
+};
+
+const formatCheckInUnlockTimer = (ms) => {
+  if (ms <= 0) return '00:00:00';
+  const totalSec = Math.floor(ms / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hrs = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  const hms = [hrs, mins, secs].map((v) => String(v).padStart(2, '0')).join(':');
+  return days > 0 ? `${days}d ${hms}` : hms;
 };
 
 const hasMinimumFiftyPercentPaid = (paymentStatus) =>
@@ -361,6 +401,16 @@ const Reservations = () => {
       : Number(form.guestsCount);
   const isGuestsValid = !Number.isNaN(parsedGuests) && parsedGuests >= 1 && parsedGuests <= 15;
 
+  const formatDate = (iso) => {
+    const d = getCheckInUnlockDate(iso) || new Date(iso);
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  };
+
+  const formatShortDate = (iso) => {
+    const d = getCheckInUnlockDate(iso) || new Date(iso);
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+  };
+
   const getBookingBillTotal = (b) => {
     const base = Number(b.totalAmount) || 0;
     const keyFine = Number(b.roomKey?.replacementFee) || 0;
@@ -441,11 +491,29 @@ const Reservations = () => {
       Boolean(b.paymentExpiresAt)
   );
 
+  const hasAnyFutureCheckInTimer = bookings.some(
+    (b) => b.status === 'Reserved' && getCheckInUnlockRemainingMs(b.checkInDate, nowTick) > 0
+  );
+
+  const newBookingCheckInLockMs = getCheckInUnlockRemainingMs(form.checkInDate, nowTick);
+  const isNewBookingDateLocked = newBookingCheckInLockMs > 0;
+
+  const hasAnyActiveTimer =
+    hasAnyUnpaidOnlineTimer ||
+    hasAnyFutureCheckInTimer ||
+    (showNewModal && isNewBookingDateLocked);
+
   useEffect(() => {
-    if (!hasAnyUnpaidOnlineTimer) return;
+    if (!hasAnyActiveTimer) return;
     const t = setInterval(() => setNowTick(Date.now()), 1000);
     return () => clearInterval(t);
-  }, [hasAnyUnpaidOnlineTimer]);
+  }, [hasAnyActiveTimer]);
+
+  useEffect(() => {
+    if (isNewBookingDateLocked && form.immediateCheckIn) {
+      setForm((prev) => ({ ...prev, immediateCheckIn: false }));
+    }
+  }, [isNewBookingDateLocked, form.immediateCheckIn]);
 
   useEffect(() => {
     if (!showNewModal) return;
@@ -603,6 +671,16 @@ const Reservations = () => {
       return;
     }
 
+    const liveLockMs = getCheckInUnlockRemainingMs(form.checkInDate);
+    if (form.immediateCheckIn && liveLockMs > 0) {
+      showToast(
+        `Check-In button unlocks on ${formatDate(
+          form.checkInDate
+        )} at 12:00 AM (${formatCheckInUnlockTimer(liveLockMs)} left).`
+      );
+      return;
+    }
+
     if (form.immediateCheckIn && !hasMinimumFiftyPercentPaid(form.paymentStatus)) {
       showToast('Please select Partial (50% Advance) or Paid (100%) before immediate check-in.');
       return;
@@ -625,7 +703,7 @@ const Reservations = () => {
         children: 0,
         paymentStatus: form.paymentStatus,
         specialNotes: form.specialNotes,
-        immediateCheckIn: form.immediateCheckIn,
+        immediateCheckIn: liveLockMs > 0 ? false : form.immediateCheckIn,
       };
 
       const payload =
@@ -667,17 +745,25 @@ const Reservations = () => {
   };
 
   const handleBookingUpdate = async (bookingId, payload, bookingObj = null) => {
-    if (
-      payload.status === 'Checked-In' &&
-      bookingObj &&
-      !hasMinimumFiftyPercentPaid(bookingObj.paymentStatus)
-    ) {
-      showToast(
-        bookingObj.guestModel === 'User'
-          ? `Check-In blocked: Approve guest's ${minAdvancePercent}% advance screenshot first.`
-          : `Check-In blocked: Complete at least ${minAdvancePercent}% payment (Partial or Paid) first.`
-      );
-      return;
+    if (payload.status === 'Checked-In' && bookingObj) {
+      const lockMs = getCheckInUnlockRemainingMs(bookingObj.checkInDate);
+      if (lockMs > 0) {
+        showToast(
+          `Check-In button unlocks on ${formatDate(
+            bookingObj.checkInDate
+          )} at 12:00 AM (${formatCheckInUnlockTimer(lockMs)} left).`
+        );
+        return;
+      }
+
+      if (!hasMinimumFiftyPercentPaid(bookingObj.paymentStatus)) {
+        showToast(
+          bookingObj.guestModel === 'User'
+            ? `Check-In blocked: Approve guest's ${minAdvancePercent}% advance screenshot first.`
+            : `Check-In blocked: Complete at least ${minAdvancePercent}% payment (Partial or Paid) first.`
+        );
+        return;
+      }
     }
 
     try {
@@ -689,13 +775,23 @@ const Reservations = () => {
     }
   };
 
-  // Navigate to dedicated Payment Verification page (no modal inside Reservations)
+
   const handleGoToPaymentVerification = (bookingObj) => {
     if (!bookingObj?._id) return;
     navigate(`/admin/payment-verification?bookingId=${bookingObj._id}`);
   };
 
   const handleOpenCheckInModal = (bookingObj) => {
+    const lockMs = getCheckInUnlockRemainingMs(bookingObj.checkInDate);
+    if (lockMs > 0) {
+      showToast(
+        `Check-In button unlocks on ${formatDate(
+          bookingObj.checkInDate
+        )} at 12:00 AM (${formatCheckInUnlockTimer(lockMs)} left).`
+      );
+      return;
+    }
+
     if (!hasMinimumFiftyPercentPaid(bookingObj.paymentStatus)) {
       showToast(
         bookingObj.guestModel === 'User'
@@ -711,6 +807,17 @@ const Reservations = () => {
 
   const handleConfirmCheckInAndIssueKey = async () => {
     if (!checkInTarget) return;
+    const lockMs = getCheckInUnlockRemainingMs(checkInTarget.checkInDate);
+    if (lockMs > 0) {
+      showToast(
+        `Check-In button unlocks on ${formatDate(
+          checkInTarget.checkInDate
+        )} at 12:00 AM (${formatCheckInUnlockTimer(lockMs)} left).`
+      );
+      setCheckInTarget(null);
+      return;
+    }
+
     setCheckingInLoading(true);
     try {
       const res = await api.patch(`/bookings/${checkInTarget._id}/status`, {
@@ -870,7 +977,8 @@ const Reservations = () => {
       ? Math.round((previewTotalWithTax * minAdvancePercent) / 100)
       : 0;
 
-  const canImmediateCheckIn = hasMinimumFiftyPercentPaid(form.paymentStatus);
+  const canImmediateCheckIn =
+    hasMinimumFiftyPercentPaid(form.paymentStatus) && !isNewBookingDateLocked;
 
   const canSubmitNewBooking =
     Boolean(form.roomId) &&
@@ -901,9 +1009,6 @@ const Reservations = () => {
     const code = (b.bookingCode || '').toLowerCase();
     return matchesStatus && (guestName.includes(q) || roomNum.includes(q) || code.includes(q));
   });
-
-  const formatDate = (iso) =>
-    new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
   const isBookingSameDay = (b) =>
     b.checkInDate?.split('T')[0] === b.checkOutDate?.split('T')[0];
@@ -959,7 +1064,7 @@ const Reservations = () => {
             Room <span>Reservations</span>
           </h1>
           <p className={styles.pageSub}>
-            Verify online 50% advance payment screenshots, unlock check-ins, log room keys, and manage check-outs &amp; walk-in assignments.
+            Verify online 50% advance payment screenshots, unlock manual check-in on arrival date, log room keys, and manage check-outs &amp; walk-in assignments.
           </p>
         </div>
 
@@ -1104,6 +1209,11 @@ const Reservations = () => {
 
                 const paidAmount = getBookingPaidAmount(b, finalBill);
                 const canCheckIn = hasMinimumFiftyPercentPaid(b.paymentStatus);
+                const checkInLockMs =
+                  b.status === 'Reserved'
+                    ? getCheckInUnlockRemainingMs(b.checkInDate, nowTick)
+                    : 0;
+                const isCheckInDateLockedRow = checkInLockMs > 0;
                 const checkoutDue = isCheckoutDueOrOverdue(b);
                 const sameDayRow = isBookingSameDay(b);
                 const keyFee = Number(b.roomKey?.replacementFee || 0);
@@ -1162,6 +1272,15 @@ const Reservations = () => {
                           ? '1 Day (Same-Day Stay)'
                           : `${b.nights} ${b.nights === 1 ? 'Night' : 'Nights'}`}
                       </div>
+                      {isCheckInDateLockedRow && !canCheckIn && (
+                        <div
+                          className={styles.checkInLockTimerTag}
+                          title={`Manual Check-In unlocks on ${formatDate(b.checkInDate)} at 12:00 AM`}
+                        >
+                          <Lock size={10} /> Opens {formatShortDate(b.checkInDate)} ·{' '}
+                          {formatCheckInUnlockTimer(checkInLockMs)}
+                        </div>
+                      )}
                       {checkoutDue && (
                         <div className={styles.checkoutDueTag}>
                           <AlertTriangle size={12} /> Check-Out Due
@@ -1268,17 +1387,37 @@ const Reservations = () => {
 
                     <td>
                       <div className={styles.actionGroup}>
-                       {b.status === 'Reserved' && (
+                        {b.status === 'Reserved' && (
                           <>
                             {canCheckIn ? (
-                              <button
-                                type="button"
-                                className={styles.checkInBtn}
-                                title="Check In & Hand Over Room Keys"
-                                onClick={() => handleOpenCheckInModal(b)}
-                              >
-                                <LogIn size={13} /> Check In
-                              </button>
+                              isCheckInDateLockedRow ? (
+                                <button
+                                  type="button"
+                                  className={styles.dateLockedCheckInBtn}
+                                  disabled
+                                  title={`Manual Check-In unlocks on ${formatDate(
+                                    b.checkInDate
+                                  )} at 12:00 AM`}
+                                >
+                                  <span className={styles.dateLockedTop}>
+                                    <Lock size={11} />
+                                    <span>Check-In · {formatShortDate(b.checkInDate)}</span>
+                                  </span>
+                                  <span className={styles.dateLockedTimer}>
+                                    <Clock size={10} />
+                                    <span>{formatCheckInUnlockTimer(checkInLockMs)}</span>
+                                  </span>
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  className={styles.checkInBtn}
+                                  title="Check In & Hand Over Room Keys"
+                                  onClick={() => handleOpenCheckInModal(b)}
+                                >
+                                  <LogIn size={13} /> Check In
+                                </button>
+                              )
                             ) : isOnlineBooking ? (
                               <button
                                 type="button"
@@ -1293,7 +1432,11 @@ const Reservations = () => {
                                 type="button"
                                 className={styles.lockedCheckInBtn}
                                 disabled
-                                title={`Complete at least ${minAdvancePercent}% payment to unlock Check-In`}
+                                title={
+                                  isCheckInDateLockedRow
+                                    ? `Requires ${minAdvancePercent}% payment & Check-In unlocks on ${formatDate(b.checkInDate)}`
+                                    : `Complete at least ${minAdvancePercent}% payment to unlock Check-In`
+                                }
                               >
                                 <Clock size={12} /> {minAdvancePercent}% Req.
                               </button>
@@ -1808,6 +1951,7 @@ const Reservations = () => {
                     value={form.checkInDate}
                     onChange={(e) => {
                       const nextIn = e.target.value;
+                      const nextDateLocked = getCheckInUnlockRemainingMs(nextIn) > 0;
                       setForm((prev) => ({
                         ...prev,
                         checkInDate: nextIn,
@@ -1815,6 +1959,7 @@ const Reservations = () => {
                           prev.checkOutDate && prev.checkOutDate < nextIn
                             ? nextIn
                             : prev.checkOutDate,
+                        immediateCheckIn: nextDateLocked ? false : prev.immediateCheckIn,
                       }));
                     }}
                   />
@@ -1891,9 +2036,10 @@ const Reservations = () => {
                       setForm((prev) => ({
                         ...prev,
                         paymentStatus: nextPay,
-                        immediateCheckIn: hasMinimumFiftyPercentPaid(nextPay)
-                          ? prev.immediateCheckIn
-                          : false,
+                        immediateCheckIn:
+                          hasMinimumFiftyPercentPaid(nextPay) && !isNewBookingDateLocked
+                            ? prev.immediateCheckIn
+                            : false,
                       }));
                     }}
                   >
@@ -1951,7 +2097,7 @@ const Reservations = () => {
               <label
                 className={`${styles.checkboxRow} ${
                   !canImmediateCheckIn ? styles.checkboxRowDisabled : ''
-                }`}
+                } ${isNewBookingDateLocked ? styles.checkboxRowLocked : ''}`}
               >
                 <input
                   type="checkbox"
@@ -1959,11 +2105,23 @@ const Reservations = () => {
                   checked={canImmediateCheckIn && form.immediateCheckIn}
                   onChange={(e) => setForm({ ...form, immediateCheckIn: e.target.checked })}
                 />
-                <span>
-                  {canImmediateCheckIn
-                    ? 'Check in guest immediately (marks room Occupied & logs room keys)'
-                    : 'Check in guest immediately (Select Partial 50% or Paid 100% first)'}
-                </span>
+                {isNewBookingDateLocked ? (
+                  <span className={styles.checkboxLockContent}>
+                    <Lock size={13} />
+                    <span>
+                      Check-In unlocks on <strong>{formatShortDate(form.checkInDate)}</strong> (12:00 AM)
+                    </span>
+                    <span className={styles.modalTimerBadge}>
+                      <Clock size={11} /> {formatCheckInUnlockTimer(newBookingCheckInLockMs)}
+                    </span>
+                  </span>
+                ) : (
+                  <span>
+                    {canImmediateCheckIn
+                      ? 'Check in guest immediately (marks room Occupied & logs room keys)'
+                      : 'Check in guest immediately (Select Partial 50% or Paid 100% first)'}
+                  </span>
+                )}
               </label>
 
               {selectedRoomObj && (
@@ -2193,7 +2351,7 @@ const Reservations = () => {
         </div>
       )}
 
-      {/* ==================== GUEST BILLING & MANDATORY CHECK-OUT MODAL ==================== */}
+  
       {billingTarget && (
         <BillingFolioModal
           booking={billingTarget}

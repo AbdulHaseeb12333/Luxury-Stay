@@ -36,7 +36,7 @@ import {
 } from '../../utils/karachiRoutes';
 import styles from './ConciergeServices.module.css';
 
-// Realistic Clifton -> Shahrah-e-Faisal -> Jinnah Airport fallback road path
+
 const AIRPORT_ROAD_FALLBACK = [
   [24.8138, 67.0299],
   [24.8215, 67.0332],
@@ -231,7 +231,7 @@ function InlineDraggableMap({ pickup, dropoff, routeCoords, allowDropoffPick, on
         attributionControl: false,
       });
 
-      // Clean English Google Street Map tiles with Esri Street Map fallback
+     
       const primaryLayer = L.tileLayer(
         'https://{s}.google.com/vt/lyrs=m&hl=en&x={x}&y={y}&z={z}',
         {
@@ -278,7 +278,7 @@ function InlineDraggableMap({ pickup, dropoff, routeCoords, allowDropoffPick, on
     };
   }, []);
 
-  // Draw Road Polyline + Custom Pins + Auto-Fit Cleanly Inside Viewport
+ 
   useEffect(() => {
     const L = window.L;
     const map = mapRef.current;
@@ -406,7 +406,7 @@ export default function ConciergeServices() {
 
   const sortedFleet = useMemo(() => buildSortedFleet(fleet), [fleet]);
 
-  // Modal 1: Log Walk-In / Front-Desk Request
+
   const [modalOpen, setModalOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [showMapPreview, setShowMapPreview] = useState(true);
@@ -437,7 +437,7 @@ export default function ConciergeServices() {
     calculating: false,
   });
 
-  // Autocomplete Dropdown State (only active for City Chauffeur drop-off)
+
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [suggestions, setSuggestions] = useState([]);
   const [searchingPlaces, setSearchingPlaces] = useState(false);
@@ -498,7 +498,7 @@ export default function ConciergeServices() {
     fetchQueue();
   }, []);
 
-  // Close City Chauffeur dropdown on outside click
+
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropoffWrapRef.current && !dropoffWrapRef.current.contains(e.target)) {
@@ -509,7 +509,7 @@ export default function ConciergeServices() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Live Autocomplete Search ONLY for City Chauffeur Drop-Off
+ 
   useEffect(() => {
     if (!modalOpen || form.serviceType !== 'Transportation' || !isCityChauffeur || !suggestOpen) {
       return;
@@ -542,7 +542,7 @@ export default function ConciergeServices() {
     };
   }, [modalOpen, form.serviceType, isCityChauffeur, suggestOpen, form.dropoffLocation]);
 
-  // Live Road Distance, Real Road Polyline & ETA Calculation
+  
   useEffect(() => {
     if (!modalOpen || form.serviceType !== 'Transportation') return;
     if (!pickupPlace || !dropoffPlace) return;

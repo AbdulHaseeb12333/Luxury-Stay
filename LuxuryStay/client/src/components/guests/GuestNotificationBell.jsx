@@ -24,7 +24,7 @@ const GuestNotificationBell = ({
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(false);
 
-  // Dismiss Animation & Touch Swipe State
+ 
   const [dismissingMap, setDismissingMap] = useState({});
   const [swipeState, setSwipeState] = useState({ id: null, offsetX: 0 });
   const touchRef = useRef({
@@ -57,7 +57,7 @@ const GuestNotificationBell = ({
       }
       prevTopIdRef.current = newestId;
     } catch {
-      // Silent poll ignore
+    
     } finally {
       if (!silent) setLoading(false);
     }
@@ -96,7 +96,7 @@ const GuestNotificationBell = ({
       setUnreadCount(0);
       setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
     } catch {
-      // Ignore
+
     }
   };
 
@@ -190,7 +190,7 @@ const GuestNotificationBell = ({
     try {
       await api.patch(`/bookings/my-notifications/${notif._id}/read`);
     } catch {
-      // Ignore
+
     }
   };
 

@@ -54,7 +54,7 @@ const MEAL_ORDER = ['Breakfast', 'Lunch', 'Snacks', 'Dinner'];
 
 const formatPKR = (amount) => `PKR ${Number(amount || 0).toLocaleString('en-PK')}`;
 
-// Picks all Special / Bestseller / Signature tagged dishes first (always 4 clean items per meal)
+
 const getFeaturedDishes = (mealKey) => {
   const list = DEFAULT_DINING_MENU[mealKey] || [];
   const tagged = list.filter((item) => Boolean(item.tag && item.tag.trim()));

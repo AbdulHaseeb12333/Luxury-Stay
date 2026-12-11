@@ -68,7 +68,7 @@ export function SmartVideo({
           vid.currentTime = startTime || 0;
         }
       } catch {
-        // Video metadata still loading
+        
       }
       const playPromise = vid.play();
       if (playPromise !== undefined) {
@@ -86,7 +86,7 @@ export function SmartVideo({
       try {
         vid.currentTime = startTime;
       } catch {
-        // Ignore seek error before readyState
+      
       }
     }
     const playPromise = vid.play();
@@ -170,7 +170,7 @@ export default function LandingPage() {
   const checkInRef = useRef(null);
   const checkOutRef = useRef(null);
 
-  // Load admin-managed Hero Showcase slides live from backend
+
   useEffect(() => {
     api
       .get('/settings/public')
@@ -229,7 +229,7 @@ export default function LandingPage() {
   const activeHero = heroSlides[heroSlide] || heroSlides[0];
   const activeSlideDurationSec = Math.min(20, Math.max(1, Number(activeHero?.duration) || 10));
 
-  // Auto-advance hero slide synced to exact trimmed clip duration (1s to 20s)
+  
   useEffect(() => {
     if (tourOpen) return;
     const ms = Math.round(activeSlideDurationSec * 1000);

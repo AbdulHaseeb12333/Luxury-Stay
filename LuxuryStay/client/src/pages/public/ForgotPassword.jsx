@@ -22,7 +22,7 @@ import styles from '../../styles/Auth.module.css';
 const ForgotPassword = () => {
   const navigate = useNavigate();
 
-  // Step 1: Enter Email | Step 2: Verify 6-digit OTP | Step 3: Set New Password
+
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState('');
   const [digits, setDigits] = useState(['', '', '', '', '', '']);
@@ -47,7 +47,7 @@ const ForgotPassword = () => {
 
   const inputRefs = useRef([]);
 
-  // 2-minute OTP countdown (active on Step 2)
+ 
   useEffect(() => {
     if (step !== 2 || expirySec <= 0) return;
     const timer = setInterval(() => {
@@ -56,7 +56,7 @@ const ForgotPassword = () => {
     return () => clearInterval(timer);
   }, [step, expirySec]);
 
-  // 60-second resend cooldown
+  
   useEffect(() => {
     if (cooldownSec <= 0) return;
     const timer = setInterval(() => {
@@ -83,7 +83,7 @@ const ForgotPassword = () => {
     return `${m}:${s}`;
   };
 
-  // Password Strength Checks (Step 3)
+  
   const passwordChecks = {
     length: newPassword.length >= 8,
     uppercase: /[A-Z]/.test(newPassword),
@@ -100,7 +100,7 @@ const ForgotPassword = () => {
     return `${styles.barSegment} ${styles.barStrong}`;
   };
 
-  // STEP 1: Request Reset OTP
+
   const handleSendOtp = async (e) => {
     e.preventDefault();
     setError('');
@@ -129,7 +129,7 @@ const ForgotPassword = () => {
     }
   };
 
-  // OTP Box Handlers (Step 2)
+ 
   const handleDigitChange = (index, value) => {
     const clean = value.replace(/\D/g, '');
     if (!clean) {
@@ -174,7 +174,7 @@ const ForgotPassword = () => {
     inputRefs.current[Math.min(5, pasted.length - 1)]?.focus();
   };
 
-  // STEP 2: Verify Reset OTP
+  
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
     setError('');
@@ -211,7 +211,7 @@ const ForgotPassword = () => {
     }
   };
 
-  // Resend Reset OTP
+
   const handleResendOtp = async () => {
     if (cooldownSec > 0 || resending) return;
     setError('');
@@ -234,7 +234,7 @@ const ForgotPassword = () => {
     }
   };
 
-  // STEP 3: Save New Password
+
   const handleResetPassword = async (e) => {
     e.preventDefault();
     setError('');

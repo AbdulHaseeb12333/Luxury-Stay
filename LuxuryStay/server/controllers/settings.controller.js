@@ -50,7 +50,7 @@ const DEFAULT_PAYMENT_ACCOUNTS = [
   },
 ];
 
-// One-time auto-migration if legacy flat per-trip rates (3500 / 6500 / 11000) exist in DB
+
 const migrateLegacyFleetRates = (fleet = []) => {
   if (!Array.isArray(fleet) || fleet.length === 0) {
     return { fleet: DEFAULT_CONCIERGE_FLEET, changed: true };
@@ -309,7 +309,7 @@ const cleanupUnusedHeroVideos = (previousSlides = [], nextSlides = []) => {
   });
 };
 
-// GET /api/settings/public
+
 exports.getPublicHeroSettings = async (req, res) => {
   try {
     const settings = await getOrCreateSettings();
@@ -334,7 +334,7 @@ exports.getPublicHeroSettings = async (req, res) => {
   }
 };
 
-// POST /api/settings/hero-video
+
 exports.uploadHeroSlideVideo = async (req, res) => {
   try {
     if (!req.file) {
@@ -353,7 +353,7 @@ exports.uploadHeroSlideVideo = async (req, res) => {
   }
 };
 
-// PUT /api/settings/hero
+
 exports.updateHeroSlides = async (req, res) => {
   try {
     const { heroSlides } = req.body;
@@ -381,7 +381,7 @@ exports.updateHeroSlides = async (req, res) => {
   }
 };
 
-// GET /api/settings
+
 exports.getSystemSettings = async (req, res) => {
   try {
     const settings = await getOrCreateSettings();
@@ -391,7 +391,7 @@ exports.getSystemSettings = async (req, res) => {
   }
 };
 
-// PUT /api/settings
+
 exports.updateSystemSettings = async (req, res) => {
   try {
     const {

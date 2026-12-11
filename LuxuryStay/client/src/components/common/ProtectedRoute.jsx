@@ -19,17 +19,17 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
     return <LuxuryLoader message="Verifying Session..." />;
   }
 
-  // Agar user login nahi hai toh Login page par bhej do
+
   if (!user) {
     return <Navigate to="/login" replace />;
   }
 
-  // Agar user ka role allowedRoles mein shamil nahi hai toh uske apne default page par bhej do
+
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     return <Navigate to={getDefaultRouteForRole(user.role)} replace />;
   }
 
-  // Layout-route mode (no children passed) => render nested routes via <Outlet />
+  
   return children ?? <Outlet />;
 };
 

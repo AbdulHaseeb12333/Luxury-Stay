@@ -3,9 +3,7 @@ const User = require('../models/user.model');
 const STAFF_ROLES = ['manager', 'receptionist', 'housekeeping', 'maintenance'];
 const ALL_ROLES = ['admin', 'manager', 'receptionist', 'housekeeping', 'maintenance', 'guest'];
 
-// @desc    Get all users & role/staff statistics
-// @route   GET /api/admin/users
-// @access  Private (Admin, Manager)
+
 exports.getAllUsers = async (req, res) => {
   try {
     const users = await User.find().select('-password').sort({ createdAt: -1 });
@@ -29,9 +27,7 @@ exports.getAllUsers = async (req, res) => {
   }
 };
 
-// @desc    Create a new staff account with access level
-// @route   POST /api/admin/users
-// @access  Private (Admin)
+
 exports.createStaffAccount = async (req, res) => {
   try {
     const { firstName, lastName, email, contact, password, role } = req.body;
@@ -76,9 +72,7 @@ exports.createStaffAccount = async (req, res) => {
   }
 };
 
-// @desc    Modify staff/user profile details & access level
-// @route   PUT /api/admin/users/:id
-// @access  Private (Admin)
+
 exports.updateUserProfile = async (req, res) => {
   try {
     const { id } = req.params;
@@ -119,9 +113,7 @@ exports.updateUserProfile = async (req, res) => {
   }
 };
 
-// @desc    Quick update user access role
-// @route   PATCH /api/admin/users/:id/role
-// @access  Private (Admin)
+
 exports.updateUserRole = async (req, res) => {
   try {
     const { id } = req.params;
@@ -154,9 +146,7 @@ exports.updateUserRole = async (req, res) => {
   }
 };
 
-// @desc    Activate or Deactivate staff/guest account
-// @route   PATCH /api/admin/users/:id/status
-// @access  Private (Admin)
+
 exports.toggleUserStatus = async (req, res) => {
   try {
     const { id } = req.params;

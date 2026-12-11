@@ -63,7 +63,7 @@ const BillingFolioModal = ({
   const [quantity, setQuantity] = useState(1);
   const [unitPrice, setUnitPrice] = useState('');
 
-  // Dining Menu Modal States
+  
   const [showDiningMenu, setShowDiningMenu] = useState(false);
   const [activeMealTab, setActiveMealTab] = useState('Breakfast');
   const [menuSearch, setMenuSearch] = useState('');
@@ -74,7 +74,7 @@ const BillingFolioModal = ({
   const [busy, setBusy] = useState(false);
   const [localMsg, setLocalMsg] = useState('');
 
-  // Load live service rates & dynamic restaurant menu configured by Admin in System Settings
+
   useEffect(() => {
     let active = true;
     api

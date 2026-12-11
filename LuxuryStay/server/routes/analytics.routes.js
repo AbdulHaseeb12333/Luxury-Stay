@@ -10,7 +10,7 @@ const {
 } = require('../controllers/analytics.controller');
 const { protect, authorizeRoles } = require('../middleware/auth.middleware');
 
-// Public Walk-In Magic-Link Feedback Routes (No Login Required)
+
 router.get('/public-feedback/:bookingId', getPublicWalkInBookingForReview);
 router.post('/public-feedback/:bookingId', submitPublicWalkInFeedback);
 

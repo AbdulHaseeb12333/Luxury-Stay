@@ -4,17 +4,17 @@ const jwt = require('jsonwebtoken');
 const generateTokens = require('../utils/generateTokens.util');
 const { sendOtpEmail } = require('../utils/sendEmail.util');
 
-const OTP_EXPIRY_MS = 2 * 60 * 1000; // 2 Minutes
-const RESEND_COOLDOWN_MS = 60 * 1000; // 60 Seconds
+const OTP_EXPIRY_MS = 2 * 60 * 1000; 
+const RESEND_COOLDOWN_MS = 60 * 1000; 
 const MAX_OTP_ATTEMPTS = 5;
-const LOCKOUT_DURATION_MS = 15 * 60 * 1000; // 15 Minutes
-const RESET_TOKEN_EXPIRY_MS = 10 * 60 * 1000; // 10 Minutes
+const LOCKOUT_DURATION_MS = 15 * 60 * 1000;
+const RESET_TOKEN_EXPIRY_MS = 10 * 60 * 1000; 
 
 const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
   sameSite: 'strict',
-  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+  maxAge: 7 * 24 * 60 * 60 * 1000, 
 };
 
 const hashValue = (val) =>
@@ -37,8 +37,7 @@ const issueAndSendOtp = async (user, purpose = 'reset') => {
 };
 
 
-// @desc    Direct Guest Registration (No OTP, Redirects to Login)
-// @route   POST /api/auth/register
+
 exports.registerUser = async (req, res) => {
   try {
     const { firstName, lastName, email, contact, password } = req.body;
@@ -85,7 +84,7 @@ exports.registerUser = async (req, res) => {
   }
 };
 
-// Kept exported so existing auth.routes.js does not break
+
 exports.verifyOtp = async (req, res) => {
   return res.status(400).json({
     message: 'Email OTP verification is disabled. Please sign in directly.',
@@ -98,10 +97,7 @@ exports.resendOtp = async (req, res) => {
   });
 };
 
-// ==================== FORGOT PASSWORD + OTP RESET FLOW ====================
 
-// @desc    Step 1: Send Password Reset OTP (with 60s cooldown)
-// @route   POST /api/auth/forgot-password
 exports.forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
@@ -149,8 +145,7 @@ exports.forgotPassword = async (req, res) => {
   }
 };
 
-// @desc    Step 2: Verify Password Reset OTP & Issue Single-Use Reset Token
-// @route   POST /api/auth/verify-reset-otp
+
 exports.verifyResetOtp = async (req, res) => {
   try {
     const { email, otp } = req.body;
@@ -229,8 +224,7 @@ exports.verifyResetOtp = async (req, res) => {
   }
 };
 
-// @desc    Step 3: Reset Password Using Verified Reset Token
-// @route   POST /api/auth/reset-password
+
 exports.resetPassword = async (req, res) => {
   try {
     const { email, resetToken, newPassword } = req.body;
@@ -290,8 +284,7 @@ exports.resetPassword = async (req, res) => {
   }
 };
 
-// @desc    Direct Login User (No OTP Required)
-// @route   POST /api/auth/login
+
 exports.loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -309,7 +302,7 @@ exports.loginUser = async (req, res) => {
       return res.status(403).json({ message: 'Your account has been deactivated. Contact Admin.' });
     }
 
-    // Auto-verify any older accounts created before OTP was disabled
+    
     if (user.isVerified !== true) {
       user.isVerified = true;
     }
@@ -336,8 +329,7 @@ exports.loginUser = async (req, res) => {
   }
 };
 
-// @desc    Refresh Access Token
-// @route   GET /api/auth/refresh
+
 exports.refreshAccessToken = async (req, res) => {
   try {
     const cookies = req.cookies;
@@ -378,8 +370,7 @@ exports.refreshAccessToken = async (req, res) => {
   }
 };
 
-// @desc    Logout User
-// @route   POST /api/auth/logout
+
 exports.logoutUser = async (req, res) => {
   const cookies = req.cookies;
   if (cookies?.jwt_refresh) {

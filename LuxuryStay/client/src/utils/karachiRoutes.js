@@ -42,7 +42,7 @@ export const DEFAULT_PER_KM_FLEET = [
   },
 ];
 
-// Curated instant Karachi landmarks, malls, commercial zones & residential areas
+
 export const KARACHI_PLACES = [
   HOTEL_LOCATION,
   AIRPORT_LOCATION,
@@ -297,7 +297,7 @@ export const formatMinutes = (mins) => {
   return rem > 0 ? `${hrs} hr ${rem} mins` : `${hrs} hr`;
 };
 
-// Instant Haversine road-adjusted fallback (1.35x Karachi road factor)
+
 export const estimateRoadRouteLocal = (origin, destination) => {
   if (
     !origin ||
@@ -310,7 +310,7 @@ export const estimateRoadRouteLocal = (origin, destination) => {
     return { distanceKm: 8.5, estimatedDuration: '18 mins', isLiveRoad: false };
   }
 
-  // Exact Airport <-> Hotel benchmark
+
   const isHotelAirport =
     (origin.id === HOTEL_LOCATION.id && destination.id === AIRPORT_LOCATION.id) ||
     (origin.id === AIRPORT_LOCATION.id && destination.id === HOTEL_LOCATION.id);
@@ -344,7 +344,7 @@ export const estimateRoadRouteLocal = (origin, destination) => {
   };
 };
 
-// Fetch real driving distance & ETA via public OSRM routing with fast local fallback
+
 export const fetchExactRoadRoute = async (origin, destination, signal) => {
   const localEst = estimateRoadRouteLocal(origin, destination);
 
@@ -367,7 +367,7 @@ export const fetchExactRoadRoute = async (origin, destination, signal) => {
     if (!route || typeof route.distance !== 'number') return localEst;
 
     const roadKm = Number(Math.max(1.0, route.distance / 1000).toFixed(1));
-    // Adjust raw OSRM time slightly for realistic Karachi traffic
+   
     const estMins = Math.max(4, Math.round((route.duration / 60) * 1.25));
 
     return {
@@ -380,7 +380,7 @@ export const fetchExactRoadRoute = async (origin, destination, signal) => {
   }
 };
 
-// Match a typed text string against curated Karachi places
+
 export const findCuratedPlaceByText = (text = '') => {
   const q = String(text || '').trim().toLowerCase();
   if (!q) return null;
@@ -397,7 +397,7 @@ export const findCuratedPlaceByText = (text = '') => {
   );
 };
 
-// Local instant filter for autocomplete
+
 export const getLocalKarachiSuggestions = (query = '') => {
   const q = String(query || '').trim().toLowerCase();
   if (!q) return KARACHI_PLACES.slice(1, 8);
@@ -409,7 +409,7 @@ export const getLocalKarachiSuggestions = (query = '') => {
   ).slice(0, 6);
 };
 
-// Live OpenStreetMap Nominatim Karachi search (merged with curated matches)
+
 export const searchKarachiLocations = async (query, signal) => {
   const cleaned = String(query || '').trim();
   const localMatches = getLocalKarachiSuggestions(cleaned);

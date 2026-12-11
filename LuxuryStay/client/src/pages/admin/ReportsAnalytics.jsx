@@ -184,10 +184,10 @@ const RadialRing = ({
   );
 };
 
-/* ==================== UPGRADED CLEAN INTERACTIVE REVENUE & OCCUPANCY CHART ==================== */
+
 const RevenueOccupancyChart = ({ data = [], currency = 'PKR' }) => {
   const [hoveredIdx, setHoveredIdx] = useState(null);
-  const [chartStyle, setChartStyle] = useState('area'); // 'area' | 'bars'
+  const [chartStyle, setChartStyle] = useState('area'); 
   const [showOccupancyLine, setShowOccupancyLine] = useState(true);
 
   const W = 780;
@@ -759,7 +759,7 @@ const ReportsAnalytics = () => {
     }
   }, [range, roomType]);
 
-  // Normalize Additional Services strictly to the 4 Reservation / Folio Categories
+
   const syncedServiceBreakdown = useMemo(() => {
     const rawList = report?.serviceBreakdown || [];
     const buckets = {

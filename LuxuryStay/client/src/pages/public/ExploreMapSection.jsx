@@ -157,7 +157,7 @@ const MAP_TRANSIT_TABS = {
   ],
 };
 
-// Instant curated Karachi places (Aptech centers, campuses, malls & major areas)
+
 const KARACHI_PLACES = [
   {
     name: 'Aptech Learning Garden Center',
@@ -315,7 +315,7 @@ const KARACHI_PLACES = [
   },
 ];
 
-// Accurate road-adjusted distance & Karachi drive-time estimator
+
 const computeRouteMetrics = (lat, lon, fallbackVia = 'Clifton Bridge & Marine Promenade') => {
   if (typeof lat !== 'number' || typeof lon !== 'number' || Number.isNaN(lat) || Number.isNaN(lon)) {
     return { km: '10.8 km', time: '22 mins drive', via: fallbackVia };
@@ -348,7 +348,7 @@ export default function ExploreMapSection({ onBook, hideBooking = false }) {
   const [userOrigin, setUserOrigin] = useState('');
   const [customRoute, setCustomRoute] = useState(null);
 
-  // Live Autocomplete Suggestions State
+
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [searchingPlaces, setSearchingPlaces] = useState(false);
@@ -369,7 +369,7 @@ export default function ExploreMapSection({ onBook, hideBooking = false }) {
     return () => clearTimeout(timer);
   }, [slideIdx, totalSlides]);
 
-  // Close suggestions dropdown on outside click
+
   useEffect(() => {
     const handleOutside = (e) => {
       if (searchWrapRef.current && !searchWrapRef.current.contains(e.target)) {
@@ -380,7 +380,7 @@ export default function ExploreMapSection({ onBook, hideBooking = false }) {
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
 
-  // Hybrid Autocomplete: Instant Local Karachi Matches + Debounced Live OpenStreetMap Search
+ 
   useEffect(() => {
     const query = userOrigin.trim();
     if (query.length < 2) {
@@ -443,7 +443,7 @@ export default function ExploreMapSection({ onBook, hideBooking = false }) {
           };
         });
 
-        // Merge local + remote without duplicates
+      
         const merged = [...localMatches];
         remoteMatches.forEach((rm) => {
           const dup = merged.some(

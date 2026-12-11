@@ -1,7 +1,5 @@
 const Notification = require('../models/notification.model');
 
-// @desc    Get Notifications Filtered by Logged-in Staff Role (or Guest User)
-// @route   GET /api/notifications
 exports.getNotifications = async (req, res) => {
   try {
     const userId = req.user._id;
@@ -12,10 +10,10 @@ exports.getNotifications = async (req, res) => {
     if (role === 'guest') {
       query.targetUser = userId;
     } else if (role === 'admin' || role === 'manager') {
-      // Admin & Manager see all staff operational notifications
+
       query.forStaff = true;
     } else {
-      // Receptionist, Housekeeping, Maintenance see alerts targeted to their role or specific user
+  
       query.forStaff = true;
       query.$or = [
         { targetRoles: role },
@@ -52,8 +50,7 @@ exports.getNotifications = async (req, res) => {
   }
 };
 
-// @desc    Mark Single Notification as Read
-// @route   PATCH /api/notifications/:id/read
+
 exports.markAsRead = async (req, res) => {
   try {
     const userId = req.user._id;
@@ -75,8 +72,7 @@ exports.markAsRead = async (req, res) => {
   }
 };
 
-// @desc    Mark All Visible Notifications as Read
-// @route   PATCH /api/notifications/read-all
+
 exports.markAllAsRead = async (req, res) => {
   try {
     const userId = req.user._id;
@@ -102,8 +98,7 @@ exports.markAllAsRead = async (req, res) => {
   }
 };
 
-// @desc    Dismiss Single Notification Permanently for Logged-in User
-// @route   DELETE /api/notifications/:id
+
 exports.dismissNotification = async (req, res) => {
   try {
     const userId = req.user._id;

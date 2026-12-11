@@ -42,7 +42,7 @@ import {
 } from '../../utils/karachiRoutes';
 import styles from './GuestConciergeHub.module.css';
 
-// Realistic Clifton -> Shahrah-e-Faisal -> Jinnah Airport fallback road path
+
 const AIRPORT_ROAD_FALLBACK = [
   [24.8138, 67.0299],
   [24.8215, 67.0332],

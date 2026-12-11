@@ -155,12 +155,12 @@ const bookingSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
-    // Room Tariff Total (nights * pricePerNight)
+
     totalAmount: {
       type: Number,
       required: true,
     },
-    // Additional Services & Billing Breakdown
+
     serviceCharges: [serviceChargeSchema],
     extraServicesTotal: { type: Number, default: 0, min: 0 },
     taxPercent: { type: Number, default: 0, min: 0 },
@@ -173,7 +173,7 @@ const bookingSchema = new mongoose.Schema(
       enum: ['Pending', 'Partial', 'Paid'],
       default: 'Pending',
     },
-    // Online Bank / Raast Verification Tracking
+  
     verifiedPaidAmount: {
       type: Number,
       default: 0,
@@ -195,7 +195,7 @@ const bookingSchema = new mongoose.Schema(
       enum: ['Reserved', 'Checked-In', 'Checked-Out', 'Cancelled'],
       default: 'Reserved',
     },
-    // Physical Room Key / Key Card Tracking
+
     roomKey: {
       cardCode: { type: String, default: '' },
       cardsIssued: { type: Number, default: 0 },
@@ -228,10 +228,10 @@ const bookingSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Fast lookup for 3-hour unpaid online booking auto-cancellation
+
 bookingSchema.index({ status: 1, guestModel: 1, paymentStatus: 1, paymentExpiresAt: 1 });
 
-// Auto-recalculate Grand Total (Room Tariff + Key Fine + Services + Tax - Discount)
+
 bookingSchema.pre('save', function () {
   const roomTariff = Number(this.totalAmount) || 0;
   const keyFine = Number(this.roomKey?.replacementFee) || 0;

@@ -18,7 +18,8 @@ build/
 **/uploads/*
 !**/uploads/.gitkeep
 
-# Large Video Files (Ignore on GitHub)
+# Large Video Files & Folder (Ignore on GitHub)
+Project Video/
 Project Video.zip
 *.mp4
 *.mkv

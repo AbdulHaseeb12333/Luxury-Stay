@@ -5,7 +5,7 @@ const notificationSchema = new mongoose.Schema(
     type: {
       type: String,
       enum: [
-        // Existing Staff / Admin Types
+      
         'NEW_BOOKING',
         'CHECKIN_COMPLETED',
         'CHECKOUT_COMPLETED',
@@ -20,12 +20,12 @@ const notificationSchema = new mongoose.Schema(
         'ROOM_STATUS_CHANGED',
         'STAFF_UPDATE',
         'GENERAL',
-        // Online Payment Verification Staff Types
+      
         'PAYMENT_PROOF_SUBMITTED',
         'PAYMENT_PROOF_APPROVED',
         'PAYMENT_PROOF_REJECTED',
         'PAYMENT_EXPIRED_CANCELLED',
-        // Guest Portal Notification Types
+    
         'GUEST_BOOKING_CONFIRMED',
         'GUEST_CHECKIN',
         'GUEST_CHECKOUT_INVOICE',
@@ -43,7 +43,7 @@ const notificationSchema = new mongoose.Schema(
         'GUEST_MNT_SUBMITTED',
         'GUEST_MNT_IN_PROGRESS',
         'GUEST_MNT_RESOLVED',
-        // Online Payment Verification Guest Types
+       
         'GUEST_PAYMENT_SUBMITTED',
         'GUEST_PAYMENT_APPROVED',
         'GUEST_PAYMENT_REJECTED',

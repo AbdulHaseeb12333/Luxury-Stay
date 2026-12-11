@@ -59,7 +59,7 @@ const buildChecklist = (taskType) => {
   ];
 };
 
-// 1. GET /api/housekeeping
+
 exports.getAllHousekeepingData = async (req, res) => {
   try {
     const userId = String(req.user?.id || req.user?._id);
@@ -119,7 +119,7 @@ exports.getAllHousekeepingData = async (req, res) => {
   }
 };
 
-// 2. POST /api/housekeeping/schedule
+
 exports.scheduleCleaningTask = async (req, res) => {
   try {
     const {
@@ -208,7 +208,7 @@ exports.scheduleCleaningTask = async (req, res) => {
   }
 };
 
-// 3. PATCH /api/housekeeping/:id/checklist/:itemId
+
 exports.toggleChecklistItem = async (req, res) => {
   try {
     const { id, itemId } = req.params;
@@ -238,7 +238,7 @@ exports.toggleChecklistItem = async (req, res) => {
     const newDoneCount = task.checklist.filter((c) => c.done).length;
     const totalCount = task.checklist.length;
 
-    // Notify Guest when Housekeeper begins working on their request (0 -> 1 step completed)
+ 
     if (
       task.requestSource === 'Guest' &&
       task.requestedBy &&
@@ -269,7 +269,7 @@ exports.toggleChecklistItem = async (req, res) => {
   }
 };
 
-// 4. PATCH /api/housekeeping/:id/complete
+
 exports.completeCleaningTask = async (req, res) => {
   try {
     const { id } = req.params;
@@ -323,7 +323,7 @@ exports.completeCleaningTask = async (req, res) => {
       });
     }
 
-    // Notify Guest if this was a Guest Housekeeping Request
+   
     if (task.requestSource === 'Guest' && task.requestedBy) {
       const staffName = task.assignedTo
         ? `${task.assignedTo.firstName} ${task.assignedTo.lastName}`.trim()
@@ -349,7 +349,7 @@ exports.completeCleaningTask = async (req, res) => {
   }
 };
 
-// 5. PATCH /api/housekeeping/rooms/:roomId/mark-clean
+
 exports.markRoomCleanDirectly = async (req, res) => {
   try {
     const { roomId } = req.params;
@@ -425,7 +425,7 @@ exports.markRoomCleanDirectly = async (req, res) => {
   }
 };
 
-// 6. POST /api/housekeeping/guest-request (Online Guest Requests Housekeeping)
+
 exports.createGuestHousekeepingRequest = async (req, res) => {
   try {
     const guestId = req.user?.id || req.user?._id;
@@ -533,7 +533,7 @@ exports.createGuestHousekeepingRequest = async (req, res) => {
   }
 };
 
-// 7. GET /api/housekeeping/my-requests
+
 exports.getMyGuestHousekeepingRequests = async (req, res) => {
   try {
     const guestId = req.user?.id || req.user?._id;

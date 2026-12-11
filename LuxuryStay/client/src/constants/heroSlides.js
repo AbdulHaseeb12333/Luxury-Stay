@@ -88,7 +88,7 @@ export const normalizeHeroSlides = (savedSlides) => {
         : Math.max(MIN_HERO_CLIP_SEC, Number(s.duration) || 10);
     const duration = Math.min(MAX_HERO_CLIP_SEC, Math.max(MIN_HERO_CLIP_SEC, rawDur));
 
-    // Purani bus/van wali video (3015510) ko hamesha ke liye block kar ke nayi default video lagao
+  
     const isOldBusVideo = typeof s.videoUrl === 'string' && s.videoUrl.includes('3015510');
     const finalVideoUrl = !s.videoUrl || isOldBusVideo ? base.videoUrl : s.videoUrl;
 

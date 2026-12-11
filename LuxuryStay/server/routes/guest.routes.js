@@ -9,7 +9,7 @@ const {
 } = require('../controllers/guest.controller');
 const { protect, authorizeRoles } = require('../middleware/auth.middleware');
 
-// Front desk team that can manage guest profiles
+
 const FRONT_DESK = ['admin', 'manager', 'receptionist'];
 
 router.use(protect, authorizeRoles(...FRONT_DESK));

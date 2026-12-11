@@ -50,7 +50,7 @@ const pickAvailableTechnician = async () => {
   return workloads[0].id;
 };
 
-// 1. Get Maintenance Requests (Individual isolation for Maintenance staff; full view for Admin/Manager/Receptionist)
+
 exports.getAllMaintenanceRequests = async (req, res) => {
   try {
     const userId = String(req.user?.id || req.user?._id);
@@ -92,7 +92,7 @@ exports.getAllMaintenanceRequests = async (req, res) => {
   }
 };
 
-// 2. Staff / Housekeeping / Admin Reports Maintenance Issue
+
 exports.createStaffMaintenanceRequest = async (req, res) => {
   try {
     const userId = req.user?.id || req.user?._id;
@@ -175,7 +175,7 @@ exports.createStaffMaintenanceRequest = async (req, res) => {
   }
 };
 
-// 3. Update Maintenance Request Status (Pending -> In Progress -> Resolved)
+
 exports.updateMaintenanceStatus = async (req, res) => {
   try {
     const { id } = req.params;
@@ -302,7 +302,7 @@ exports.updateMaintenanceStatus = async (req, res) => {
   }
 };
 
-// 4. Online Guest Reports Issue for Their Checked-In Room
+
 exports.createGuestMaintenanceRequest = async (req, res) => {
   try {
     const guestId = req.user?.id || req.user?._id;
@@ -391,7 +391,7 @@ exports.createGuestMaintenanceRequest = async (req, res) => {
   }
 };
 
-// 5. Online Guest Tracks Own Submitted Maintenance Requests
+
 exports.getMyGuestMaintenanceRequests = async (req, res) => {
   try {
     const guestId = req.user?.id || req.user?._id;

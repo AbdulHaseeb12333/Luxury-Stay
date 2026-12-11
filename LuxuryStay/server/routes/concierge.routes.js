@@ -15,7 +15,7 @@ router.get('/my', protect, getMyConciergeRequests);
 router.post('/my', protect, createMyConciergeRequest);
 router.patch('/my/:id/cancel', protect, cancelMyConciergeRequest);
 
-// Admin / Manager / Receptionist Front-Desk Routes
+
 router.get(
   '/',
   protect,

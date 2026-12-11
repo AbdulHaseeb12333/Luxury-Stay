@@ -228,7 +228,7 @@ export default function GuestPortal() {
   const [invoicePayFilter, setInvoicePayFilter] = useState('All');
   const [invoiceSearch, setInvoiceSearch] = useState('');
 
-  // Payment Status Hub state ("All" default)
+
   const [payHubFilter, setPayHubFilter] = useState('All');
   const [payHubSearch, setPayHubSearch] = useState('');
   const [payModalBookingId, setPayModalBookingId] = useState('');
@@ -257,7 +257,7 @@ export default function GuestPortal() {
   const [uploadingProof, setUploadingProof] = useState(false);
   const [proofError, setProofError] = useState('');
 
-  // Same-tab zoomable screenshot lightbox
+
   const [lightbox, setLightbox] = useState({
     open: false,
     src: '',
@@ -323,7 +323,7 @@ export default function GuestPortal() {
     };
   }, [screenshotPreview]);
 
-  // Keyboard shortcuts & background scroll lock for Payment Modal + Lightbox
+
   useEffect(() => {
     if (!lightbox.open && !payModalBookingId) return;
     const prevOverflow = document.body.style.overflow;
@@ -749,7 +749,7 @@ export default function GuestPortal() {
     return { totalBilled, totalPaid, totalDue, payCounts };
   }, [invoiceRecords]);
 
-  // Payment Status Hub Records & Stats
+
   const paymentHubRecords = useMemo(
     () =>
       bookings.map((b) => ({
@@ -890,6 +890,21 @@ export default function GuestPortal() {
       title: 'Profile & Security',
     },
   };
+
+  useEffect(() => {
+    const browserTitles = {
+      overview: 'Overview',
+      bookings: 'My Bookings',
+      invoices: 'Billing & Invoices',
+      payments: 'Payment Status',
+      'room-care': 'Room Care & Support',
+      concierge: 'Concierge & Travel',
+      profile: 'Profile & Security',
+    };
+
+    const pageName = browserTitles[activeTab] || 'Guest Portal';
+    document.title = `${pageName} | LuxuryStay`;
+  }, [activeTab]);
 
   const getStatusClass = (status) => {
     if (status === 'Reserved') return styles.statusReserved;

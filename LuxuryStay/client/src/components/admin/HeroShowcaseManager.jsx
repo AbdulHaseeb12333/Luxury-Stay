@@ -103,7 +103,7 @@ const HeroShowcaseManager = ({ slides, onChange }) => {
         vid.play().catch(() => {});
       }
     } catch {
-      // Metadata still loading
+  
     }
   }, [modalOpen, activeIdx, activeSlide?.videoUrl]);
 
@@ -335,7 +335,7 @@ const HeroShowcaseManager = ({ slides, onChange }) => {
     });
   };
 
-  // One-click Default button on main card: restores all 3 default videos & applies them live immediately
+
   const handleRestoreDefaultsLive = async () => {
     setRestoringLive(true);
     setCardNotice({ type: '', text: '' });
@@ -359,7 +359,7 @@ const HeroShowcaseManager = ({ slides, onChange }) => {
     }
   };
 
-  // Default button inside pop-up modal: loads all 3 default videos into editor
+  
   const handleRestoreDefaultsInModal = () => {
     setDraftSlides(DEFAULT_HERO_SLIDES.map((s) => ({ ...s })));
     setModalMsg({

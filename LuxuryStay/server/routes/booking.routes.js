@@ -48,11 +48,11 @@ router.get('/my-profile', protect, getMyGuestProfile);
 router.put('/my-profile', protect, updateMyGuestProfile);
 router.patch('/change-password', protect, changeMyPassword);
 
-// Authenticated Routes (Both Guest & Staff can email invoice)
+
 router.use(protect);
 router.post('/:id/email-invoice', emailBookingInvoice);
 
-// All Operational Staff Notifications (Includes Housekeeping & Maintenance)
+
 router.get(
   '/notifications',
   authorizeRoles('admin', 'manager', 'receptionist', 'housekeeping', 'maintenance'),
@@ -86,10 +86,10 @@ router.patch('/:id/extend', extendBookingStay);
 router.patch('/:id/reassign', reassignBookingRoom);
 router.patch('/:id/reissue-key', reissueRoomKey);
 
-// Online Payment Proof Verification (Admin, Manager, Receptionist)
+
 router.patch('/:id/payment-proofs/:proofId/review', reviewPaymentProof);
 
-// Billing & Additional Services Routes
+
 router.post('/:id/services', addBookingService);
 router.delete('/:id/services/:serviceId', removeBookingService);
 router.patch('/:id/billing', updateBookingBilling);

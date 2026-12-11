@@ -24,7 +24,7 @@ const roomSchema = new mongoose.Schema(
         'Deluxe',
         'Executive Suite',
         'Luxury Suite',
-        // Legacy categories kept for backward compatibility with existing DB records
+    
         'Solo Sanctuary',
         'Deluxe Haven',
         'Royal Luxury Suite',

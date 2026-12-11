@@ -2099,3 +2099,97 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== CHECK-IN DATE LOCK & COUNTDOWN TIMER ==================== */
+.checkInLockTimerTag {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #92400E;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dateLockedCheckInBtn {
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1px solid #FDE68A;
+  background: #FFFBEB;
+  color: #B45309;
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1.15;
+  cursor: not-allowed;
+}
+
+.dateLockedTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.15px;
+  color: #92400E;
+}
+
+.dateLockedTop svg {
+  color: #B45309;
+  flex-shrink: 0;
+}
+
+.dateLockedTimer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #B45309;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+
+.checkboxRowLocked {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  opacity: 1;
+}
+
+.checkboxLockContent {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: #92400E;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.modalTimerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  font-size: 0.71rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

@@ -2,7 +2,7 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
-// ==================== ROOM MEDIA UPLOAD (EXISTING - UNTOUCHED) ====================
+
 const uploadDir = path.join(__dirname, '../uploads/rooms');
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
@@ -68,7 +68,7 @@ const heroMulter = multer({
   storage: heroStorage,
   fileFilter: heroVideoFilter,
   limits: {
-    fileSize: 150 * 1024 * 1024, // 150MB max so admin can upload long videos and trim up to 20s
+    fileSize: 150 * 1024 * 1024,
   },
 }).single('video');
 

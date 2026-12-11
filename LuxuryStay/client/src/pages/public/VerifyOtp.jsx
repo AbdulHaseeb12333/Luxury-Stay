@@ -46,7 +46,7 @@ const VerifyOtp = () => {
     }
   }, [email, navigate]);
 
-  // 2-Minute OTP Expiry Countdown
+
   useEffect(() => {
     if (expirySec <= 0) return;
     const timer = setInterval(() => {
@@ -55,7 +55,7 @@ const VerifyOtp = () => {
     return () => clearInterval(timer);
   }, [expirySec]);
 
-  // 60-Second Resend Cooldown Countdown
+  
   useEffect(() => {
     if (cooldownSec <= 0) return;
     const timer = setInterval(() => {

@@ -206,6 +206,36 @@ const normalizeStayRange = (checkInStr, checkOutStr) => {
   return { start, end, queryEnd };
 };
 
+// Strict Check-In Date Unlock Helpers (Unlocks at 12:00 AM on the scheduled check-in date)
+const getCheckInUnlockDate = (checkInDate) => {
+  if (!checkInDate) return null;
+  const raw = checkInDate instanceof Date ? checkInDate.toISOString() : String(checkInDate).trim();
+  const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})(?:T00:00:00(?:\.000)?Z)?$/.exec(raw);
+  if (dateOnlyMatch) {
+    const [, y, m, d] = dateOnlyMatch;
+    return new Date(Number(y), Number(m) - 1, Number(d), 0, 0, 0, 0);
+  }
+  const parsed = new Date(checkInDate);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate(), 0, 0, 0, 0);
+};
+
+const isCheckInDateLocked = (checkInDate) => {
+  const unlockAt = getCheckInUnlockDate(checkInDate);
+  if (!unlockAt) return false;
+  return Date.now() < unlockAt.getTime();
+};
+
+const formatCheckInDateLabel = (checkInDate) => {
+  const unlockAt = getCheckInUnlockDate(checkInDate);
+  if (!unlockAt) return 'the scheduled check-in date';
+  return unlockAt.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+};
+
 const hasDateConflict = async (roomId, checkIn, checkOut, excludeBookingId = null) => {
   const start = new Date(checkIn);
   const effectiveEnd = new Date(checkOut);
@@ -549,6 +579,14 @@ exports.createBooking = async (req, res) => {
       return res.status(400).json({ message: 'Check-out date cannot be before check-in date' });
     }
 
+    if (immediateCheckIn && isCheckInDateLocked(start)) {
+      return res.status(400).json({
+        message: `Immediate Check-In blocked: Check-In unlocks on ${formatCheckInDateLabel(
+          start
+        )}. Guests cannot be checked in before their scheduled check-in date.`,
+      });
+    }
+
     const [room, liveCfg] = await Promise.all([Room.findById(roomId), getLiveConfig()]);
     if (!room) return res.status(404).json({ message: 'Selected room not found' });
 
@@ -826,6 +864,14 @@ exports.updateBookingStatus = async (req, res) => {
     const prevStatus = booking.status;
     const prevPaymentStatus = booking.paymentStatus;
     const effectivePaymentStatus = paymentStatus || booking.paymentStatus;
+
+    if (status === 'Checked-In' && isCheckInDateLocked(booking.checkInDate)) {
+      return res.status(400).json({
+        message: `Check-In blocked: Check-In unlocks on ${formatCheckInDateLabel(
+          booking.checkInDate
+        )}. Guests cannot be checked in before their scheduled check-in date.`,
+      });
+    }
 
     if (status === 'Checked-In' && !['Partial', 'Paid'].includes(effectivePaymentStatus)) {
       return res.status(400).json({
@@ -1920,11 +1966,16 @@ exports.reviewPaymentProof = async (req, res) => {
       booking.markModified('paymentProofs');
       await booking.save();
 
+      const futureCheckInLocked = isCheckInDateLocked(booking.checkInDate);
+      const checkInStatusNote = futureCheckInLocked
+        ? `Check-In will unlock on ${formatCheckInDateLabel(booking.checkInDate)}.`
+        : 'Check-In is now unlocked!';
+
       await createStaffNotification({
         type: 'PAYMENT_PROOF_APPROVED',
         priority: 'normal',
         title: `50% Advance Approved • ${booking.bookingCode}`,
-        message: `${reviewerName} approved 50% advance (PKR ${parsedApproved.toLocaleString()}) for ${guestName} (Suite #${suiteNum}). Check-In is now unlocked.`,
+        message: `${reviewerName} approved 50% advance (PKR ${parsedApproved.toLocaleString()}) for ${guestName} (Suite #${suiteNum}). ${checkInStatusNote}`,
         link: '/admin/payment-verification',
         booking: booking._id,
         room: booking.room?._id || null,
@@ -1935,15 +1986,15 @@ exports.reviewPaymentProof = async (req, res) => {
         bookingObj: booking,
         type: 'GUEST_PAYMENT_APPROVED',
         priority: 'high',
-        title: `50% Advance Approved • Check-In Ready (${booking.bookingCode})`,
-        message: `Your ${proof.paymentMethod} 50% advance of PKR ${parsedApproved.toLocaleString()} for Suite #${suiteNum} has been approved by ${reviewerName}. Your Check-In is now unlocked!`,
+        title: `50% Advance Approved • ${booking.bookingCode}`,
+        message: `Your ${proof.paymentMethod} 50% advance of PKR ${parsedApproved.toLocaleString()} for Suite #${suiteNum} has been approved by ${reviewerName}. ${checkInStatusNote}`,
         actionType: 'OPEN_INVOICE',
         booking: booking._id,
         room: booking.room?._id || null,
       });
 
       return res.status(200).json({
-        message: `Approved PKR ${parsedApproved.toLocaleString()} (${liveCfg.minAdvancePercent}% Advance) • Check-In unlocked!`,
+        message: `Approved PKR ${parsedApproved.toLocaleString()} (${liveCfg.minAdvancePercent}% Advance) • ${checkInStatusNote}`,
         booking,
       });
     }

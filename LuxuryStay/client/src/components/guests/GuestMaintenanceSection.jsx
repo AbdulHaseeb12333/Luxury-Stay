@@ -31,7 +31,7 @@ const GuestMaintenanceSection = ({ bookings = [] }) => {
       const res = await api.get('/maintenance/my-requests');
       setRequests(res.data.requests || []);
     } catch {
-      // silent fail if guest has none
+   
     }
   };
 

@@ -5,8 +5,7 @@ const {
   sendInquiryReplyEmail,
 } = require('../utils/sendEmail.util');
 
-// @desc    Submit a new guest inquiry from Landing Page (Public)
-// @route   POST /api/inquiries
+
 exports.createInquiry = async (req, res) => {
   try {
     const { fullName, phone, email, suite, inquiry } = req.body;
@@ -55,8 +54,7 @@ exports.createInquiry = async (req, res) => {
   }
 };
 
-// @desc    Get all guest inquiries with status counts (Admin / Manager / Receptionist)
-// @route   GET /api/inquiries
+
 exports.getAllInquiries = async (req, res) => {
   try {
     const { status, search } = req.query;
@@ -99,8 +97,7 @@ exports.getAllInquiries = async (req, res) => {
   }
 };
 
-// @desc    Lightweight unread/new inquiry counter for Dashboard Sidebar badge
-// @route   GET /api/inquiries/unread-count
+
 exports.getNewInquiryCount = async (req, res) => {
   try {
     const newCount = await Inquiry.countDocuments({ status: 'New' });
@@ -110,8 +107,7 @@ exports.getNewInquiryCount = async (req, res) => {
   }
 };
 
-// @desc    Send official email reply to a guest inquiry & mark Replied
-// @route   POST /api/inquiries/:id/reply
+
 exports.replyToInquiry = async (req, res) => {
   try {
     const { replyMessage } = req.body;
@@ -166,8 +162,7 @@ exports.replyToInquiry = async (req, res) => {
   }
 };
 
-// @desc    Delete an inquiry (Admin / Manager)
-// @route   DELETE /api/inquiries/:id
+
 exports.deleteInquiry = async (req, res) => {
   try {
     const deleted = await Inquiry.findByIdAndDelete(req.params.id);

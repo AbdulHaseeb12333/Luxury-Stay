@@ -122,7 +122,7 @@ const RoomInventory = () => {
   const [editingRoomId, setEditingRoomId] = useState(null);
   const [formData, setFormData] = useState(INITIAL_FORM);
 
-  // Media Upload & Existing Media States
+
   const [existingImages, setExistingImages] = useState([]);
   const [existingVideo, setExistingVideo] = useState('');
   const [removeVideo, setRemoveVideo] = useState(false);

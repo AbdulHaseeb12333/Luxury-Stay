@@ -33,7 +33,7 @@ const toMediaUrl = (path) => {
   return path.startsWith('http') ? path : `${API_ORIGIN}${path}`;
 };
 
-// Solo rooms (or any room without 'Room Service' amenity) are blocked from Room Care
+
 const isRoomServiceEligible = (booking) => {
   if (!booking?.room) return false;
   const roomType = String(booking.room.type || '').trim().toLowerCase();
@@ -190,7 +190,7 @@ const SuiteImageDropdown = ({ bookings = [], value, onChange, disabled = false }
 };
 
 const GuestRoomCareHub = ({ bookings = [], initialBookingId = '', onNotify }) => {
-  // Only Checked-In bookings whose room includes 'Room Service' (excludes Solo rooms)
+
   const checkedInBookings = useMemo(
     () =>
       bookings.filter(
@@ -199,7 +199,7 @@ const GuestRoomCareHub = ({ bookings = [], initialBookingId = '', onNotify }) =>
     [bookings]
   );
 
-  // Auto-resolve the specific eligible Checked-In suite clicked from Overview / Bookings / Invoices
+  
   const primarySuite = useMemo(() => {
     if (!checkedInBookings.length) return null;
     if (initialBookingId) {
@@ -211,7 +211,7 @@ const GuestRoomCareHub = ({ bookings = [], initialBookingId = '', onNotify }) =>
 
   const preferredBookingId = primarySuite?._id || '';
 
-  // Map each room (_id & roomNumber) to its photo from guest bookings
+  
   const roomPhotoMap = useMemo(() => {
     const map = {};
     bookings.forEach((b) => {
@@ -244,7 +244,7 @@ const GuestRoomCareHub = ({ bookings = [], initialBookingId = '', onNotify }) =>
   const [refreshing, setRefreshing] = useState(false);
   const [filterType, setFilterType] = useState('All');
 
-  // Housekeeping Modal State
+
   const [showHkModal, setShowHkModal] = useState(false);
   const [hkSubmitting, setHkSubmitting] = useState(false);
   const [hkError, setHkError] = useState('');
@@ -255,7 +255,7 @@ const GuestRoomCareHub = ({ bookings = [], initialBookingId = '', onNotify }) =>
     notes: '',
   });
 
-  // Maintenance Modal State
+
   const [showMntModal, setShowMntModal] = useState(false);
   const [mntSubmitting, setMntSubmitting] = useState(false);
   const [mntError, setMntError] = useState('');

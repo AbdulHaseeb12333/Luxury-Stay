@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import PublicRoute from './components/common/PublicRoute';
@@ -25,10 +25,51 @@ import AllRoomsPage from './pages/public/AllRoomsPage';
 import GuestPortal from './pages/public/GuestPortal';
 import PublicStayReview from './pages/public/PublicStayReview';
 
+const PageTitle = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const brand = 'LuxuryStay';
+
+    const routeTitles = {
+      '/': 'LuxuryStay Hospitality',
+      '/rooms': `Book Rooms | ${brand}`,
+      '/all-rooms': `All Rooms & Suites | ${brand}`,
+      '/guest-portal': `Guest Portal | ${brand}`,
+      '/register': `Register | ${brand}`,
+      '/verify-otp': `Verify OTP | ${brand}`,
+      '/forgot-password': `Forgot Password | ${brand}`,
+      '/login': `Login | ${brand}`,
+      '/admin/dashboard': `Admin Dashboard | ${brand}`,
+      '/admin/rooms': `Room Inventory | ${brand}`,
+      '/admin/housekeeping': `Housekeeping | ${brand}`,
+      '/admin/maintenance': `Maintenance | ${brand}`,
+      '/admin/guests': `Guest Profiles | ${brand}`,
+      '/admin/inquiries': `Guest Inquiries | ${brand}`,
+      '/admin/reservations': `Reservations | ${brand}`,
+      '/admin/payment-verification': `Payment Verification | ${brand}`,
+      '/admin/concierge': `Concierge Services | ${brand}`,
+      '/admin/reports': `Reports & Analytics | ${brand}`,
+      '/admin/settings': `System Settings | ${brand}`,
+    };
+
+    if (routeTitles[pathname]) {
+      document.title = routeTitles[pathname];
+    } else if (pathname.startsWith('/rate-stay/')) {
+      document.title = `Rate Your Stay | ${brand}`;
+    } else {
+      document.title = 'LuxuryStay Hospitality';
+    }
+  }, [pathname]);
+
+  return null;
+};
+
 const App = () => {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <PageTitle />
         <Routes>
           {/* Public Website & Online Guest Booking */}
           <Route path="/" element={<LandingPage />} />

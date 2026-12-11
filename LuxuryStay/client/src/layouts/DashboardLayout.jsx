@@ -46,7 +46,7 @@ const DashboardLayout = () => {
   const [newInquiriesCount, setNewInquiriesCount] = useState(0);
   const [notifOpen, setNotifOpen] = useState(false);
 
-  // Dismiss Animation & Touch Swipe State
+
   const [dismissingMap, setDismissingMap] = useState({});
   const [swipeState, setSwipeState] = useState({ id: null, offsetX: 0 });
   const touchRef = useRef({
@@ -79,7 +79,7 @@ const DashboardLayout = () => {
         setNewInquiriesCount(inqRes.value.data.newCount || 0);
       }
     } catch {
-      // Ignore silent poll errors
+
     }
   };
 
@@ -112,7 +112,7 @@ const DashboardLayout = () => {
       setUnreadCount(0);
       setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
     } catch {
-      // Ignore
+  
     }
   };
 
@@ -219,7 +219,7 @@ const DashboardLayout = () => {
     try {
       await api.post('/auth/logout');
     } catch {
-      // Ignore network error on logout
+   
     }
     logout();
     navigate('/login', { replace: true });

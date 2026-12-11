@@ -207,9 +207,7 @@ const syncChargeToBookingFolio = async (reqDoc, shouldBill) => {
   }
 };
 
-// @desc    Get logged-in guest's ALL concierge requests & live Per-KM fleet
-// @route   GET /api/concierge/my
-// @access  Private (Guest)
+
 exports.getMyConciergeRequests = async (req, res) => {
   try {
     const userId = req.user?.id || req.user?._id;
@@ -237,9 +235,7 @@ exports.getMyConciergeRequests = async (req, res) => {
   }
 };
 
-// @desc    Create new Wake-Up Call or Per-KM Transportation request from Guest Portal
-// @route   POST /api/concierge/my
-// @access  Private (Guest)
+
 exports.createMyConciergeRequest = async (req, res) => {
   try {
     const userId = req.user?.id || req.user?._id;
@@ -362,9 +358,7 @@ exports.createMyConciergeRequest = async (req, res) => {
   }
 };
 
-// @desc    Cancel own pending/scheduled request from Guest Portal
-// @route   PATCH /api/concierge/my/:id/cancel
-// @access  Private (Guest)
+
 exports.cancelMyConciergeRequest = async (req, res) => {
   try {
     const userId = req.user?.id || req.user?._id;
@@ -394,9 +388,7 @@ exports.cancelMyConciergeRequest = async (req, res) => {
   }
 };
 
-// @desc    Get all concierge requests, active stays & live Per-KM fleet (Admin / Staff)
-// @route   GET /api/concierge
-// @access  Private (Staff)
+
 exports.getAllConciergeRequests = async (req, res) => {
   try {
     const [requests, activeBookings, { fleet, vehicleRates }] = await Promise.all([
@@ -424,9 +416,7 @@ exports.getAllConciergeRequests = async (req, res) => {
   }
 };
 
-// @desc    Front-desk walk-in / receptionist direct entry (Per-KM auto-fare, confirms & bills folio)
-// @route   POST /api/concierge/front-desk
-// @access  Private (Staff)
+
 exports.createFrontDeskConciergeRequest = async (req, res) => {
   try {
     const staffId = req.user?.id || req.user?._id || null;
@@ -551,9 +541,7 @@ exports.createFrontDeskConciergeRequest = async (req, res) => {
   }
 };
 
-// @desc    Update concierge request status / assign driver / sync folio charge
-// @route   PATCH /api/concierge/:id
-// @access  Private (Staff)
+
 exports.updateConciergeRequestStatus = async (req, res) => {
   try {
     const staffId = req.user?.id || req.user?._id || null;

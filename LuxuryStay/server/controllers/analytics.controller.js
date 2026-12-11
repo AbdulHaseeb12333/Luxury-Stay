@@ -35,7 +35,7 @@ const formatShortDate = (d) =>
 const formatDayShort = (d) =>
   new Date(d).toLocaleDateString('en-US', { weekday: 'short' });
 
-// Compute overlap nights between a booking and a [rangeStart, rangeEnd] window
+
 const getOverlapNights = (checkIn, checkOut, windowStart, windowEnd) => {
   const bStart = startOfDay(checkIn).getTime();
   const bEnd = startOfDay(checkOut).getTime();
@@ -48,7 +48,7 @@ const getOverlapNights = (checkIn, checkOut, windowStart, windowEnd) => {
   return Math.round((overlapEnd - overlapStart) / DAY_MS);
 };
 
-// Normalize service category (Excludes Airport Transfer completely)
+
 const normalizeServiceCategory = (rawCat = '') => {
   const clean = String(rawCat).trim();
   if (!clean || clean.toLowerCase() === 'airport transfer') return null;
@@ -56,7 +56,7 @@ const normalizeServiceCategory = (rawCat = '') => {
   return clean;
 };
 
-// Compute accurate booking revenue matching BillingFolioModal & InvoiceModal
+
 const computeBookingFinancials = (booking, defaultTaxPercent = 15) => {
   const roomTariff = Number(booking.totalAmount || 0);
   const keyFine = Number(booking.roomKey?.replacementFee || 0);
@@ -97,7 +97,7 @@ const computeBookingFinancials = (booking, defaultTaxPercent = 15) => {
   };
 };
 
-// 1. GET /api/analytics/report
+
 exports.getExecutiveReport = async (req, res) => {
   try {
     const { range = '30d', startDate, endDate, roomType = 'All' } = req.query;
@@ -148,7 +148,7 @@ exports.getExecutiveReport = async (req, res) => {
         ? Number(settings.taxPercent)
         : 15;
 
-    // Filter rooms by selected roomType
+   
     const scopedRooms =
       roomType && roomType !== 'All'
         ? allRooms.filter((r) => r.type === roomType)
@@ -157,7 +157,7 @@ exports.getExecutiveReport = async (req, res) => {
     const scopedRoomCount = scopedRooms.length;
     const totalAvailableRoomNights = scopedRoomCount * totalDaysInRange;
 
-    // Bookings relevant to the selected date range & room type
+
     const scopedAllBookings = allBookings.filter((b) => {
       if (roomType && roomType !== 'All' && b.room?.type !== roomType) return false;
       const overlap = getOverlapNights(b.checkInDate, b.checkOutDate, rangeStart, rangeEnd);
@@ -169,7 +169,7 @@ exports.getExecutiveReport = async (req, res) => {
     const activeRevenueBookings = scopedAllBookings.filter((b) => b.status !== 'Cancelled');
     const cancelledBookings = scopedAllBookings.filter((b) => b.status === 'Cancelled');
 
-    // KPI Aggregations
+
     let soldRoomNights = 0;
     let totalRoomRevenue = 0;
     let totalServicesRevenue = 0;
@@ -181,7 +181,7 @@ exports.getExecutiveReport = async (req, res) => {
     let totalPendingReceivables = 0;
     let totalStayNightsSum = 0;
 
-    // Service Breakdown Map (excluding Airport Transfer)
+  
     const serviceMap = {
       'Food & Dining': { category: 'Food & Dining', orders: 0, quantity: 0, revenue: 0 },
       'Laundry & Dry Cleaning': {
@@ -257,7 +257,7 @@ exports.getExecutiveReport = async (req, res) => {
         ? Number((totalStayNightsSum / activeRevenueBookings.length).toFixed(1))
         : 0;
 
-    // ==================== TREND CHART SERIES (UP TO 14 CLEAN BUCKETS) ====================
+  
     const bucketCount = totalDaysInRange <= 14 ? totalDaysInRange : 12;
     const bucketSpanDays = Math.max(1, Math.ceil(totalDaysInRange / bucketCount));
     const revenueTrend = [];
@@ -299,7 +299,7 @@ exports.getExecutiveReport = async (req, res) => {
       });
     }
 
-    // ==================== ROOM CATEGORY PERFORMANCE ====================
+ 
     const roomTypePerformance = ROOM_TYPES.map((type) => {
       const typeRooms = allRooms.filter((r) => r.type === type);
       const typeBookings = allBookings.filter(
@@ -345,7 +345,7 @@ exports.getExecutiveReport = async (req, res) => {
         totalAllCatRev > 0 ? Number(((item.revenue / totalAllCatRev) * 100).toFixed(1)) : 0;
     });
 
-    // ==================== 14-DAY DEMAND FORECAST ENGINE ====================
+
     const weekdayWeights = [0, 0, 0, 0, 0, 0, 0];
     allBookings
       .filter((b) => b.status !== 'Cancelled')
@@ -401,7 +401,7 @@ exports.getExecutiveReport = async (req, res) => {
       });
     }
 
-    // ==================== DYNAMIC PRICING OPTIMIZER ====================
+ 
     const pricingRecommendations = ROOM_TYPES.map((type) => {
       const catRooms = allRooms.filter((r) => r.type === type);
       const settingsKey = ROOM_TYPE_SETTINGS_KEY[type];
@@ -467,7 +467,7 @@ exports.getExecutiveReport = async (req, res) => {
       };
     });
 
-    // ==================== SERVICE OFFERINGS & OPERATIONS INSIGHTS ====================
+
     const serviceBreakdown = Object.values(serviceMap).sort((a, b) => b.revenue - a.revenue);
     const serviceAttachRate =
       activeRevenueBookings.length > 0
@@ -538,7 +538,7 @@ exports.getExecutiveReport = async (req, res) => {
       });
     }
 
-    // ==================== GUEST FEEDBACK ANALYTICS (ONLINE + WALK-IN) ====================
+   
     const scopedFeedbacks = feedbacks.filter((f) => {
       if (roomType && roomType !== 'All' && f.room?.type !== roomType) return false;
       return true;
@@ -646,7 +646,7 @@ exports.getExecutiveReport = async (req, res) => {
   }
 };
 
-// 2. POST /api/analytics/apply-pricing (1-Click Dynamic Pricing Apply -> SystemSettings + Live Rooms)
+
 exports.applyDynamicPricing = async (req, res) => {
   try {
     const { roomType, newPrice } = req.body;
@@ -690,7 +690,7 @@ exports.applyDynamicPricing = async (req, res) => {
   }
 };
 
-// 3. POST /api/analytics/feedback (Strict 1-Time Stay Review for Checked-Out Online Stays)
+
 exports.submitGuestFeedback = async (req, res) => {
   try {
     const guestId = req.user?.id || req.user?._id;
@@ -718,7 +718,7 @@ exports.submitGuestFeedback = async (req, res) => {
       });
     }
 
-    // 1-Time Lock: Already rated stays cannot be edited or re-submitted
+ 
     const alreadyRated = await GuestFeedback.findOne({ booking: booking._id });
     if (alreadyRated) {
       return res.status(400).json({
@@ -753,7 +753,6 @@ exports.submitGuestFeedback = async (req, res) => {
   }
 };
 
-// 4. GET /api/analytics/my-feedback (Guest Views Own Submitted Reviews)
 exports.getMyGuestFeedback = async (req, res) => {
   try {
     const guestId = req.user?.id || req.user?._id;
@@ -766,7 +765,7 @@ exports.getMyGuestFeedback = async (req, res) => {
   }
 };
 
-// 5. GET /api/analytics/public-feedback/:bookingId?token=xxx (Walk-In Magic-Link Verification)
+
 exports.getPublicWalkInBookingForReview = async (req, res) => {
   try {
     const { bookingId } = req.params;
@@ -810,7 +809,7 @@ exports.getPublicWalkInBookingForReview = async (req, res) => {
   }
 };
 
-// 6. POST /api/analytics/public-feedback/:bookingId (Walk-In Guest Submits 1-Time Review)
+
 exports.submitPublicWalkInFeedback = async (req, res) => {
   try {
     const { bookingId } = req.params;

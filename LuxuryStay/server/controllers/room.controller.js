@@ -52,7 +52,7 @@ const ROOM_CATEGORY_PRESETS = {
       'Room Service',
     ],
   },
-  // Legacy presets
+
   'Solo Sanctuary': {
     capacity: 2,
     bedType: 'Single',
@@ -136,7 +136,7 @@ const normalizeFloorNumber = (floor) => {
   return 1;
 };
 
-// Live Guest Feedback Rating Aggregator (Default 0.0 when no guest reviews exist)
+
 const attachFeedbackRatings = async (roomsList) => {
   if (!Array.isArray(roomsList) || roomsList.length === 0) return [];
 
@@ -174,9 +174,7 @@ const attachFeedbackRatings = async (roomsList) => {
   });
 };
 
-// @desc    Get all rooms for Public Landing Page (with real guest feedback ratings)
-// @route   GET /api/rooms/public
-// @access  Public
+
 exports.getPublicRooms = async (req, res) => {
   try {
     const rawRooms = await Room.find().sort({ floor: 1, roomNumber: 1 }).lean();
@@ -188,9 +186,7 @@ exports.getPublicRooms = async (req, res) => {
   }
 };
 
-// @desc    Get all rooms & inventory stats (with Reserved booking status & live ratings)
-// @route   GET /api/rooms
-// @access  Private
+
 exports.getAllRooms = async (req, res) => {
   try {
     const rawRooms = await Room.find().sort({ floor: 1, roomNumber: 1 }).lean();
@@ -242,9 +238,7 @@ exports.getAllRooms = async (req, res) => {
   }
 };
 
-// @desc    Add a new room to inventory
-// @route   POST /api/rooms
-// @access  Private (Admin, Manager)
+
 exports.createRoom = async (req, res) => {
   try {
     const {
@@ -327,9 +321,7 @@ exports.createRoom = async (req, res) => {
   }
 };
 
-// @desc    Update room details, type, pricing, or media
-// @route   PUT /api/rooms/:id
-// @access  Private (Admin, Manager)
+
 exports.updateRoom = async (req, res) => {
   try {
     const { id } = req.params;
@@ -458,8 +450,7 @@ exports.updateRoom = async (req, res) => {
   }
 };
 
-// @desc    Quick update room status
-// @route   PATCH /api/rooms/:id/status
+
 exports.updateRoomStatus = async (req, res) => {
   try {
     const { id } = req.params;
@@ -520,9 +511,7 @@ exports.updateRoomStatus = async (req, res) => {
   }
 };
 
-// @desc    Delete room from inventory
-// @route   DELETE /api/rooms/:id
-// @access  Private (Admin, Manager)
+
 exports.deleteRoom = async (req, res) => {
   try {
     const { id } = req.params;
