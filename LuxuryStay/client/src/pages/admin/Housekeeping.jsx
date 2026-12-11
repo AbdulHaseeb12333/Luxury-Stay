@@ -10,6 +10,7 @@ import {
   CheckSquare,
   Square,
   X,
+  Search,
 } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -32,6 +33,7 @@ export default function Housekeeping() {
 
   const [activeTab, setActiveTab] = useState('schedule');
   const [statusFilter, setStatusFilter] = useState('Pending');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Schedule Cleaning Modal
   const [scheduleOpen, setScheduleOpen] = useState(false);
@@ -82,9 +84,39 @@ export default function Housekeeping() {
   }, []);
 
   const filteredTasks = useMemo(() => {
-    if (statusFilter === 'All') return tasks;
-    return tasks.filter((t) => t.status === statusFilter);
-  }, [tasks, statusFilter]);
+    const q = searchQuery.trim().toLowerCase();
+    return tasks.filter((t) => {
+      if (statusFilter !== 'All' && t.status !== statusFilter) return false;
+      if (!q) return true;
+
+      const roomNum = String(t.room?.roomNumber || '').toLowerCase();
+      const roomType = String(t.room?.type || '').toLowerCase();
+      const taskCode = String(t.taskCode || '').toLowerCase();
+      const taskType = String(t.taskType || '').toLowerCase();
+      const staffName = t.assignedTo
+        ? `${t.assignedTo.firstName || ''} ${t.assignedTo.lastName || ''}`.trim().toLowerCase()
+        : 'unassigned';
+
+      return (
+        roomNum.includes(q) ||
+        roomType.includes(q) ||
+        taskCode.includes(q) ||
+        taskType.includes(q) ||
+        staffName.includes(q)
+      );
+    });
+  }, [tasks, statusFilter, searchQuery]);
+
+  const filteredRooms = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return rooms;
+    return rooms.filter((r) => {
+      const roomNum = String(r.roomNumber || '').toLowerCase();
+      const roomType = String(r.type || '').toLowerCase();
+      const status = String(r.status || '').toLowerCase();
+      return roomNum.includes(q) || roomType.includes(q) || status.includes(q);
+    });
+  }, [rooms, searchQuery]);
 
   const handleToggleChecklist = async (taskId, itemId) => {
     try {
@@ -265,21 +297,48 @@ export default function Housekeeping() {
             <span className={styles.countPill}>
               {activeTab === 'schedule'
                 ? `${filteredTasks.length} of ${tasks.length}`
-                : `${rooms.length} Rooms`}
+                : `${filteredRooms.length} of ${rooms.length} Rooms`}
             </span>
           </div>
 
-          {activeTab === 'schedule' && (
-            <select
-              className={styles.filterSelect}
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-            >
-              <option value="Pending">Pending Tasks</option>
-              <option value="Completed">Completed Tasks</option>
-              <option value="All">All Tasks</option>
-            </select>
-          )}
+          <div className={styles.ledgerControls}>
+            <div className={styles.searchWrap}>
+              <Search size={15} className={styles.searchIcon} />
+              <input
+                type="text"
+                className={styles.searchInput}
+                placeholder={
+                  isHousekeeper
+                    ? 'Search room #, type or task code...'
+                    : 'Search room #, housekeeper name or task...'
+                }
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className={styles.searchClearBtn}
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                >
+                  <X size={13} />
+                </button>
+              )}
+            </div>
+
+            {activeTab === 'schedule' && (
+              <select
+                className={styles.filterSelect}
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+              >
+                <option value="Pending">Pending Tasks</option>
+                <option value="Completed">Completed Tasks</option>
+                <option value="All">All Tasks</option>
+              </select>
+            )}
+          </div>
         </div>
 
         <div className={styles.subTabsRow}>
@@ -305,7 +364,9 @@ export default function Housekeeping() {
         ) : activeTab === 'schedule' ? (
           filteredTasks.length === 0 ? (
             <div className={styles.emptyBox}>
-              {isHousekeeper
+              {searchQuery
+                ? `No cleaning tasks matched "${searchQuery}".`
+                : isHousekeeper
                 ? 'No pending cleaning tasks assigned to you right now.'
                 : 'No cleaning tasks found for this filter.'}
             </div>
@@ -433,11 +494,15 @@ export default function Housekeeping() {
               </table>
             </div>
           )
-        ) : rooms.length === 0 ? (
-          <div className={styles.emptyBox}>No rooms assigned to you right now.</div>
+        ) : filteredRooms.length === 0 ? (
+          <div className={styles.emptyBox}>
+            {searchQuery
+              ? `No rooms matched "${searchQuery}".`
+              : 'No rooms assigned to you right now.'}
+          </div>
         ) : (
           <div className={styles.roomGrid}>
-            {rooms.map((room) => (
+            {filteredRooms.map((room) => (
               <div key={room._id} className={styles.roomCard}>
                 <div className={styles.roomCardTop}>
                   <div>

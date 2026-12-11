@@ -74,7 +74,7 @@ const App = () => {
             }
           />
 
-          {/* Protected Staff & Admin Routes */}
+          {/* Protected Staff & Admin Routes with Strict Role-Based Access */}
           <Route
             element={
               <ProtectedRoute
@@ -83,17 +83,54 @@ const App = () => {
             }
           >
             <Route element={<DashboardLayout />}>
-              <Route path="/admin/dashboard" element={<AdminDashboard />} />
-              <Route path="/admin/reports" element={<ReportsAnalytics />} />
-              <Route path="/admin/guests" element={<GuestProfiles />} />
-              <Route path="/admin/inquiries" element={<GuestInquiries />} />
+              {/* Shared Operations: All Operational Staff */}
               <Route path="/admin/rooms" element={<RoomInventory />} />
-              <Route path="/admin/reservations" element={<Reservations />} />
-              <Route path="/admin/payment-verification" element={<PaymentVerification />} />
-              <Route path="/admin/concierge" element={<ConciergeServices />} />
-              <Route path="/admin/housekeeping" element={<Housekeeping />} />
-              <Route path="/admin/maintenance" element={<MaintenanceRequests />} />
-              <Route path="/admin/settings" element={<SystemSettings />} />
+
+              {/* Housekeeping Operations (Maintenance Staff Blocked) */}
+              <Route
+                element={
+                  <ProtectedRoute
+                    allowedRoles={['admin', 'manager', 'receptionist', 'housekeeping']}
+                  />
+                }
+              >
+                <Route path="/admin/housekeeping" element={<Housekeeping />} />
+              </Route>
+
+              {/* Maintenance Operations (Housekeeping Staff Blocked) */}
+              <Route
+                element={
+                  <ProtectedRoute
+                    allowedRoles={['admin', 'manager', 'receptionist', 'maintenance']}
+                  />
+                }
+              >
+                <Route path="/admin/maintenance" element={<MaintenanceRequests />} />
+              </Route>
+
+              {/* Front-Desk & Management Operations */}
+              <Route
+                element={
+                  <ProtectedRoute allowedRoles={['admin', 'manager', 'receptionist']} />
+                }
+              >
+                <Route path="/admin/guests" element={<GuestProfiles />} />
+                <Route path="/admin/inquiries" element={<GuestInquiries />} />
+                <Route path="/admin/reservations" element={<Reservations />} />
+                <Route path="/admin/payment-verification" element={<PaymentVerification />} />
+                <Route path="/admin/concierge" element={<ConciergeServices />} />
+              </Route>
+
+              {/* Executive Governance: Admin & Manager */}
+              <Route element={<ProtectedRoute allowedRoles={['admin', 'manager']} />}>
+                <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                <Route path="/admin/reports" element={<ReportsAnalytics />} />
+              </Route>
+
+              {/* System Admin Only */}
+              <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+                <Route path="/admin/settings" element={<SystemSettings />} />
+              </Route>
             </Route>
           </Route>
 

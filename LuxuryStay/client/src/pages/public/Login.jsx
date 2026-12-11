@@ -4,6 +4,7 @@ import { Crown, Mail, Lock, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import LuxuryLoader from '../../components/common/LuxuryLoader';
+import { getDefaultRouteForRole } from '../../components/common/ProtectedRoute';
 import styles from '../../styles/Auth.module.css';
 
 const Login = () => {
@@ -22,7 +23,7 @@ const Login = () => {
 
   useEffect(() => {
     if (user) {
-      navigate('/', { replace: true });
+      navigate(getDefaultRouteForRole(user.role), { replace: true });
     }
   }, [user, navigate]);
 
@@ -48,20 +49,7 @@ const Login = () => {
       const { accessToken, user: loggedUser } = res.data;
 
       login(loggedUser, accessToken);
-
-      const userRole = loggedUser.role ? loggedUser.role.toLowerCase() : 'guest';
-
-      if (
-        userRole === 'admin' ||
-        userRole === 'manager' ||
-        userRole === 'receptionist' ||
-        userRole === 'housekeeping' ||
-        userRole === 'maintenance'
-      ) {
-        navigate('/admin/dashboard', { replace: true });
-      } else {
-        navigate('/guest-portal', { replace: true });
-      }
+      navigate(getDefaultRouteForRole(loggedUser.role), { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid credentials');
     } finally {

@@ -8,6 +8,7 @@ import {
   X,
   Play,
   UserCheck,
+  Search,
 } from 'lucide-react';
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -32,6 +33,7 @@ export default function MaintenanceRequests() {
 
   const [statusTab, setStatusTab] = useState('All');
   const [sourceFilter, setSourceFilter] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Report New Issue Modal
   const [modalOpen, setModalOpen] = useState(false);
@@ -77,12 +79,35 @@ export default function MaintenanceRequests() {
   }, []);
 
   const filteredRequests = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return requests.filter((r) => {
       if (statusTab !== 'All' && r.status !== statusTab) return false;
       if (sourceFilter !== 'All' && r.reporterType !== sourceFilter) return false;
-      return true;
+      if (!q) return true;
+
+      const roomNum = String(r.room?.roomNumber || '').toLowerCase();
+      const roomType = String(r.room?.type || '').toLowerCase();
+      const ticketCode = String(r.ticketCode || '').toLowerCase();
+      const category = String(r.category || '').toLowerCase();
+      const desc = String(r.description || '').toLowerCase();
+      const techName = r.assignedTo
+        ? `${r.assignedTo.firstName || ''} ${r.assignedTo.lastName || ''}`.trim().toLowerCase()
+        : 'unassigned';
+      const reporterName = r.reportedBy
+        ? `${r.reportedBy.firstName || ''} ${r.reportedBy.lastName || ''}`.trim().toLowerCase()
+        : '';
+
+      return (
+        roomNum.includes(q) ||
+        roomType.includes(q) ||
+        ticketCode.includes(q) ||
+        category.includes(q) ||
+        desc.includes(q) ||
+        techName.includes(q) ||
+        reporterName.includes(q)
+      );
     });
-  }, [requests, statusTab, sourceFilter]);
+  }, [requests, statusTab, sourceFilter, searchQuery]);
 
   const handleCreateIssue = async (e) => {
     e.preventDefault();
@@ -151,13 +176,15 @@ export default function MaintenanceRequests() {
       <div className={styles.headerBar}>
         <div>
           <span className={styles.eyebrow}>
-            {isTechnician ? 'ASSIGNED REPAIR QUEUE' : 'ENGINEERING & FACILITY CARE'}
+            {isTechnician ? 'MY ASSIGNED REPAIR QUEUE' : 'ENGINEERING & FACILITY CARE'}
           </span>
           <h1 className={styles.pageTitle}>
             MAINTENANCE <span>REQUESTS</span>
           </h1>
           <p className={styles.pageSub}>
-            Track guest complaints and staff-reported room issues from Pending to Resolution.
+            {isTechnician
+              ? 'View and resolve repair tickets assigned directly to you.'
+              : 'Track guest complaints and staff-reported room issues from Pending to Resolution.'}
           </p>
         </div>
 
@@ -175,7 +202,9 @@ export default function MaintenanceRequests() {
       <div className={styles.kpiGrid}>
         <div className={`${styles.kpiCard} ${styles.kpiGold}`}>
           <div>
-            <span className={styles.kpiLabel}>Pending Tickets</span>
+            <span className={styles.kpiLabel}>
+              {isTechnician ? 'My Pending Tickets' : 'Pending Tickets'}
+            </span>
             <div className={styles.kpiValue}>{stats.pendingCount}</div>
           </div>
           <div className={`${styles.kpiIconBox} ${styles.iconGold}`}>
@@ -185,7 +214,9 @@ export default function MaintenanceRequests() {
 
         <div className={`${styles.kpiCard} ${styles.kpiTeal}`}>
           <div>
-            <span className={styles.kpiLabel}>In Progress</span>
+            <span className={styles.kpiLabel}>
+              {isTechnician ? 'My Active Repairs' : 'In Progress'}
+            </span>
             <div className={styles.kpiValue}>{stats.inProgressCount}</div>
           </div>
           <div className={`${styles.kpiIconBox} ${styles.iconTeal}`}>
@@ -218,21 +249,50 @@ export default function MaintenanceRequests() {
       <div className={styles.ledgerCard}>
         <div className={styles.ledgerTopRow}>
           <div className={styles.ledgerHeadingGroup}>
-            <h2 className={styles.ledgerTitle}>MAINTENANCE LEDGER</h2>
+            <h2 className={styles.ledgerTitle}>
+              {isTechnician ? 'MY REPAIR QUEUE' : 'MAINTENANCE LEDGER'}
+            </h2>
             <span className={styles.countPill}>
               {filteredRequests.length} of {requests.length}
             </span>
           </div>
 
-          <select
-            className={styles.filterSelect}
-            value={sourceFilter}
-            onChange={(e) => setSourceFilter(e.target.value)}
-          >
-            <option value="All">All Sources (Guest &amp; Staff)</option>
-            <option value="Guest">Guest Complaints Only</option>
-            <option value="Staff">Staff Reported Only</option>
-          </select>
+          <div className={styles.ledgerControls}>
+            <div className={styles.searchWrap}>
+              <Search size={15} className={styles.searchIcon} />
+              <input
+                type="text"
+                className={styles.searchInput}
+                placeholder={
+                  isTechnician
+                    ? 'Search room #, ticket # or issue...'
+                    : 'Search room #, technician name or ticket...'
+                }
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className={styles.searchClearBtn}
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                >
+                  <X size={13} />
+                </button>
+              )}
+            </div>
+
+            <select
+              className={styles.filterSelect}
+              value={sourceFilter}
+              onChange={(e) => setSourceFilter(e.target.value)}
+            >
+              <option value="All">All Sources (Guest &amp; Staff)</option>
+              <option value="Guest">Guest Complaints Only</option>
+              <option value="Staff">Staff Reported Only</option>
+            </select>
+          </div>
         </div>
 
         {/* PILL FILTER TABS */}
@@ -253,7 +313,11 @@ export default function MaintenanceRequests() {
           <div className={styles.emptyBox}>Loading maintenance requests...</div>
         ) : filteredRequests.length === 0 ? (
           <div className={styles.emptyBox}>
-            No maintenance requests found for the selected filters.
+            {searchQuery
+              ? `No maintenance tickets matched "${searchQuery}".`
+              : isTechnician
+              ? 'No maintenance tickets assigned to you right now.'
+              : 'No maintenance requests found for the selected filters.'}
           </div>
         ) : (
           <div className={styles.tableWrap}>
@@ -367,7 +431,7 @@ export default function MaintenanceRequests() {
         )}
       </div>
 
-      {/* REPORT NEW ISSUE MODAL — COMPACT 2-COLUMN VIEWPORT-SAFE LAYOUT */}
+      {/* REPORT NEW ISSUE MODAL */}
       {modalOpen && (
         <div className={styles.modalOverlay} onClick={() => setModalOpen(false)}>
           <div className={styles.modalBox} onClick={(e) => e.stopPropagation()}>
@@ -428,20 +492,22 @@ export default function MaintenanceRequests() {
                   </div>
                 </div>
 
-                <div className={styles.field}>
-                  <label>Assign Technician</label>
-                  <select
-                    value={form.assignedTo}
-                    onChange={(e) => setForm({ ...form, assignedTo: e.target.value })}
-                  >
-                    <option value="">Auto-Assign (Least Busy Technician)</option>
-                    {technicians.map((t) => (
-                      <option key={t._id} value={t._id}>
-                        {t.firstName} {t.lastName}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                {!isTechnician && (
+                  <div className={styles.field}>
+                    <label>Assign Technician</label>
+                    <select
+                      value={form.assignedTo}
+                      onChange={(e) => setForm({ ...form, assignedTo: e.target.value })}
+                    >
+                      <option value="">Auto-Assign (Least Busy Technician)</option>
+                      {technicians.map((t) => (
+                        <option key={t._id} value={t._id}>
+                          {t.firstName} {t.lastName}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
 
                 <div className={styles.field}>
                   <label>Issue Description *</label>

@@ -304,7 +304,7 @@ const DashboardLayout = () => {
       label: 'Maintenance',
       path: '/admin/maintenance',
       icon: <Wrench size={17} />,
-      roles: ['admin', 'manager', 'receptionist', 'housekeeping', 'maintenance'],
+      roles: ['admin', 'manager', 'receptionist', 'maintenance'],
       ready: true,
     },
   ];

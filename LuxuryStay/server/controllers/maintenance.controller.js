@@ -50,15 +50,23 @@ const pickAvailableTechnician = async () => {
   return workloads[0].id;
 };
 
-// 1. Get All Maintenance Requests + Role-Scoped Rooms
+// 1. Get Maintenance Requests (Individual isolation for Maintenance staff; full view for Admin/Manager/Receptionist)
 exports.getAllMaintenanceRequests = async (req, res) => {
   try {
     const userId = String(req.user?.id || req.user?._id);
     const userRole = String(req.user?.role || '').toLowerCase();
-    const isHousekeeper = userRole === 'housekeeping';
+
+    if (userRole === 'housekeeping') {
+      return res.status(403).json({
+        message: 'Access denied. Housekeeping staff cannot view or manage maintenance queues.',
+      });
+    }
+
+    const isTechnician = userRole === 'maintenance';
+    const requestQuery = isTechnician ? { assignedTo: userId } : {};
 
     const [requests, allRooms, technicians] = await Promise.all([
-      MaintenanceRequest.find()
+      MaintenanceRequest.find(requestQuery)
         .populate('room', 'roomNumber floor type status')
         .populate('reportedBy', 'firstName lastName role email')
         .populate('assignedTo', 'firstName lastName role')
@@ -70,13 +78,6 @@ exports.getAllMaintenanceRequests = async (req, res) => {
         .sort({ firstName: 1 }),
     ]);
 
-    let allowedRooms = allRooms;
-    if (isHousekeeper) {
-      const assignedTasks = await HousekeepingTask.find({ assignedTo: userId }).select('room');
-      const assignedRoomIds = new Set(assignedTasks.map((t) => String(t.room)));
-      allowedRooms = allRooms.filter((r) => assignedRoomIds.has(String(r._id)));
-    }
-
     const stats = {
       total: requests.length,
       pendingCount: requests.filter((r) => r.status === 'Pending').length,
@@ -85,7 +86,7 @@ exports.getAllMaintenanceRequests = async (req, res) => {
       guestReportedCount: requests.filter((r) => r.reporterType === 'Guest').length,
     };
 
-    res.status(200).json({ requests, rooms: allowedRooms, technicians, stats });
+    res.status(200).json({ requests, rooms: allRooms, technicians, stats });
   } catch (error) {
     res.status(500).json({ message: 'Failed to load maintenance requests', error: error.message });
   }
@@ -127,7 +128,10 @@ exports.createStaffMaintenanceRequest = async (req, res) => {
       return res.status(404).json({ message: 'Selected room not found.' });
     }
 
-    const chosenTechId = assignedTo || (await pickAvailableTechnician());
+    const chosenTechId =
+      userRole === 'maintenance'
+        ? assignedTo || userId
+        : assignedTo || (await pickAvailableTechnician());
 
     const ticket = await MaintenanceRequest.create({
       ticketCode: generateTicketCode(),
@@ -176,12 +180,29 @@ exports.updateMaintenanceStatus = async (req, res) => {
   try {
     const { id } = req.params;
     const { status, assignedTo, resolutionNotes } = req.body;
+    const userId = String(req.user?.id || req.user?._id);
+    const userRole = String(req.user?.role || '').toLowerCase();
+
+    if (userRole === 'housekeeping') {
+      return res.status(403).json({
+        message: 'Housekeeping staff are not authorized to start or resolve maintenance tickets.',
+      });
+    }
 
     const ticket = await MaintenanceRequest.findById(id)
       .populate('room')
       .populate('assignedTo', 'firstName lastName');
     if (!ticket) {
       return res.status(404).json({ message: 'Maintenance request not found.' });
+    }
+
+    if (
+      userRole === 'maintenance' &&
+      String(ticket.assignedTo?._id || ticket.assignedTo) !== userId
+    ) {
+      return res.status(403).json({
+        message: 'You can only update maintenance tickets assigned to you.',
+      });
     }
 
     const prevStatus = ticket.status;
@@ -192,7 +213,7 @@ exports.updateMaintenanceStatus = async (req, res) => {
     let roomReleaseNote = '';
 
     if (status === 'Resolved') {
-      ticket.resolvedBy = req.user?.id || req.user?._id;
+      ticket.resolvedBy = userId;
       ticket.resolvedAt = new Date();
 
       const maintStatusVal = getRoomMaintenanceStatusValue();

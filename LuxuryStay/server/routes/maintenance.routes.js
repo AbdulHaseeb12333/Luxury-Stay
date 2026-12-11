@@ -13,14 +13,15 @@ const { protect, authorizeRoles } = require('../middleware/auth.middleware');
 router.post('/guest-report', protect, createGuestMaintenanceRequest);
 router.get('/my-requests', protect, getMyGuestMaintenanceRequests);
 
-// Staff & Operational Routes (Admin, Manager, Receptionist, Housekeeping, Maintenance)
+// Operational Maintenance Queue (Admin, Manager, Receptionist, Maintenance ONLY — Housekeeping excluded)
 router.get(
   '/',
   protect,
-  authorizeRoles('admin', 'manager', 'receptionist', 'housekeeping', 'maintenance'),
+  authorizeRoles('admin', 'manager', 'receptionist', 'maintenance'),
   getAllMaintenanceRequests
 );
 
+// Report Issue (Housekeeping can still report issues found in their assigned rooms via Housekeeping modal)
 router.post(
   '/staff-report',
   protect,
@@ -28,10 +29,11 @@ router.post(
   createStaffMaintenanceRequest
 );
 
+// Start / Resolve Maintenance Work (Admin, Manager, Receptionist, Maintenance ONLY)
 router.patch(
   '/:id/status',
   protect,
-  authorizeRoles('admin', 'manager', 'maintenance'),
+  authorizeRoles('admin', 'manager', 'receptionist', 'maintenance'),
   updateMaintenanceStatus
 );
 

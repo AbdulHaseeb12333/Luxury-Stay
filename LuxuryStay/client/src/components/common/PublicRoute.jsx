@@ -2,6 +2,7 @@ import React from 'react';
 import { Navigate } from 'react-router';
 import { useAuth } from '../../context/AuthContext';
 import LuxuryLoader from './LuxuryLoader';
+import { getDefaultRouteForRole } from './ProtectedRoute';
 
 const PublicRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -11,13 +12,7 @@ const PublicRoute = ({ children }) => {
   }
 
   if (user) {
-  
-    const userRole = user.role ? user.role.toLowerCase() : 'guest';
-    
-  
-    const redirectPath = userRole === 'guest' ? '/guest/portal' : '/admin/dashboard';
-
-    return <Navigate to={redirectPath} replace />;
+    return <Navigate to={getDefaultRouteForRole(user.role)} replace />;
   }
 
   return children;
